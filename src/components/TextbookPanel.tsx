@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { getCanonicalKhanUnitUrl } from '../lib/khanUrlValidator'
+import { getCanonicalUnitUrl } from '../lib/khanUrlValidator'
 import { getLessonRemediation } from '../lib/remediation'
 import { generatePrincipleSamples } from '../lib/worksheetGenerator'
 import { Course, GeneratedQuestion, Lesson, Principle, Remediation, Unit } from '../types'
@@ -135,6 +135,12 @@ export const TextbookPanel: React.FC<TextbookPanelProps> = ({
           p.summary.toLowerCase().includes(q) ||
           p.standard.toLowerCase().includes(q)
       )
+      const matchesVocab = Boolean(
+        l.keyVocabulary?.some(
+          (v) => v.term.toLowerCase().includes(q) || v.definition.toLowerCase().includes(q)
+        )
+      )
+      const matchesReaderRef = Boolean(l.readerRef?.toLowerCase().includes(q))
       const matchesActivity = Boolean(
         l.activity &&
           (l.activity.title.toLowerCase().includes(q) ||
@@ -148,6 +154,8 @@ export const TextbookPanel: React.FC<TextbookPanelProps> = ({
         matchesSteps ||
         matchesWorked ||
         matchesPrinciples ||
+        matchesVocab ||
+        matchesReaderRef ||
         matchesActivity
       )
     })
@@ -188,12 +196,36 @@ export const TextbookPanel: React.FC<TextbookPanelProps> = ({
 
         {/* SECTION 1: CORE CONCEPT READING */}
         <div className="textbook-section">
-          <h4 className="textbook-section-title">
-            <span>📚</span> Core Concept Explanation
-          </h4>
-          <div className="reading-body" style={{ fontSize: '0.92rem', padding: '0.85rem' }}>
-            {targetLesson.reading}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <h4 className="textbook-section-title" style={{ margin: 0 }}>
+              <span>📚</span> Core Concept Explanation
+            </h4>
+            {targetLesson.readerRef && (
+              <span className="std-tag">📄 {targetLesson.readerRef}</span>
+            )}
           </div>
+          <div className="reading-body" style={{ fontSize: '0.92rem', padding: '0.85rem', marginTop: '0.45rem' }}>
+            {targetLesson.reading.split(/\n\n+/).map((para, idx) => (
+              <p key={idx} className="reading-paragraph">
+                {para}
+              </p>
+            ))}
+          </div>
+          {targetLesson.keyVocabulary && targetLesson.keyVocabulary.length > 0 && (
+            <div className="vocab-grid" style={{ marginTop: '0.55rem' }}>
+              {targetLesson.keyVocabulary.map((v) => (
+                <div key={v.term} className="vocab-card">
+                  <strong>{v.term}</strong>
+                  <span>{v.definition}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {(targetLesson.attribution || course.attribution) && (
+            <p className="attribution-note" style={{ marginTop: '0.45rem' }}>
+              {targetLesson.attribution || course.attribution}
+            </p>
+          )}
         </div>
 
         {/* SECTION 2: STEP-BY-STEP BREAKDOWN & WORKED MINI-EXAMPLE */}
@@ -478,11 +510,11 @@ export const TextbookPanel: React.FC<TextbookPanelProps> = ({
               ))}
             </select>
             {(() => {
-              const khanUrl = getCanonicalKhanUnitUrl(currentUnit, course)
-              if (!khanUrl) return null
+              const unitLink = getCanonicalUnitUrl(currentUnit, course)
+              if (!unitLink) return null
               return (
                 <a
-                  href={khanUrl}
+                  href={unitLink.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-secondary btn-sm"
@@ -494,9 +526,9 @@ export const TextbookPanel: React.FC<TextbookPanelProps> = ({
                     gap: '0.25rem',
                     color: 'var(--accent)',
                   }}
-                  title="Open this unit on Khan Academy"
+                  title={`Open ${currentUnit.title} official resource`}
                 >
-                  <span>↗ Khan Unit</span>
+                  <span>{unitLink.label}</span>
                 </a>
               )
             })()}

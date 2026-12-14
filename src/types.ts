@@ -3,6 +3,10 @@ export type GradeLevel = (typeof SUPPORTED_GRADES)[number]
 
 export type SubjectId = 'math' | 'science' | 'ela' | 'social'
 
+export type CurriculumProvider = 'khan' | 'ck12' | 'ckhg' | 'ckla'
+
+export type ElaSource = 'ckla' | 'khan'
+
 export interface QuestionBankItem {
   id: string
   prompt: string
@@ -125,6 +129,9 @@ export interface Lesson {
   videoUrl: string
   videoTitle: string
   reading: string
+  readerRef?: string
+  keyVocabulary?: { term: string; definition: string }[]
+  attribution?: string
   principles: Principle[]
   questionCount?: number
   assignment?: LessonAssignment
@@ -158,6 +165,8 @@ export interface Course {
   credits: number
   color: string
   icon: string
+  curriculumProvider?: CurriculumProvider
+  attribution?: string
   externalCourseLinks?: ExternalCourseLink[]
   units: Unit[]
 }
@@ -167,6 +176,7 @@ export interface Student {
   name: string
   avatar: string
   grade: GradeLevel
+  elaSource?: ElaSource
   studentPin: string
   createdAt: string
   updatedAt?: string

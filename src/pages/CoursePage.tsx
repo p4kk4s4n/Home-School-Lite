@@ -5,7 +5,7 @@ import { TextbookPanel } from '../components/TextbookPanel'
 import { useApp } from '../context/AppContext'
 import { getCourseById } from '../lib/curriculum'
 import { computeCourseGrade, computeLessonEffectiveScore } from '../lib/grading'
-import { getCanonicalKhanUnitUrl } from '../lib/khanUrlValidator'
+import { getCanonicalUnitUrl } from '../lib/khanUrlValidator'
 import { computeCourseProgress } from '../lib/progress'
 import { getLessonRemediation } from '../lib/remediation'
 import { getExploreCompletedProgress, saveExploreCompletedProgress } from '../lib/storage'
@@ -706,11 +706,11 @@ export const CoursePage: React.FC = () => {
                 📖 Unit Textbook &amp; Search
               </button>
               {(() => {
-                const khanUrl = getCanonicalKhanUnitUrl(unit, course)
-                if (!khanUrl) return null
+                const unitLink = getCanonicalUnitUrl(unit, course)
+                if (!unitLink) return null
                 return (
                   <a
-                    href={khanUrl}
+                    href={unitLink.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-secondary btn-sm"
@@ -720,9 +720,9 @@ export const CoursePage: React.FC = () => {
                       gap: '0.3rem',
                       color: 'var(--accent)',
                     }}
-                    title={`Open ${unit.title} on Khan Academy`}
+                    title={`Open ${unit.title} official resource`}
                   >
-                    <span>↗ Khan Unit</span>
+                    <span>{unitLink.label}</span>
                   </a>
                 )
               })()}

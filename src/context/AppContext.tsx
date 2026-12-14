@@ -57,7 +57,7 @@ interface AppContextValue {
   editStudent: (
     studentId: string,
     patch: Partial<
-      Pick<Student, 'name' | 'avatar' | 'grade' | 'studentPin' | 'targetEndDate'>
+      Pick<Student, 'name' | 'avatar' | 'grade' | 'elaSource' | 'studentPin' | 'targetEndDate'>
     >
   ) => Promise<void>
   removeStudent: (studentId: string) => Promise<void>
@@ -204,7 +204,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (chosen) {
       setActiveStudentId(chosen.id)
       setLocalItem(STORAGE_KEYS.ACTIVE_STUDENT_ID, chosen.id)
-      await ensureEnrollmentsForGrade(chosen.id, chosen.grade)
+      await ensureEnrollmentsForGrade(chosen.id, chosen.grade, chosen.elaSource ?? 'ckla')
       const studentAttempts = await getStudentAttempts(chosen.id)
       setAttempts(studentAttempts)
     } else {
@@ -248,8 +248,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const activeCourses = useMemo(() => {
     const includeOhio = settings.includeOhioAdjustments ?? true
     return activeStudent
-      ? getCoursesForGrade(activeStudent.grade, includeOhio)
-      : getCoursesForGrade(4, includeOhio)
+      ? getCoursesForGrade(
+          activeStudent.grade,
+          includeOhio,
+          activeStudent.elaSource ?? 'ckla'
+        )
+      : getCoursesForGrade(4, includeOhio, 'ckla')
   }, [activeStudent, settings.includeOhioAdjustments])
 
   const selectStudent = useCallback(
@@ -270,7 +274,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setStudents(all)
       const found = all.find((s) => s.id === studentId)
       if (found) {
-        await ensureEnrollmentsForGrade(found.id, found.grade)
+        await ensureEnrollmentsForGrade(found.id, found.grade, found.elaSource ?? 'ckla')
         const att = await getStudentAttempts(found.id)
         setAttempts(att)
       }
@@ -304,7 +308,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     async (
       studentId: string,
       patch: Partial<
-        Pick<Student, 'name' | 'avatar' | 'grade' | 'studentPin' | 'targetEndDate'>
+        Pick<Student, 'name' | 'avatar' | 'grade' | 'elaSource' | 'studentPin' | 'targetEndDate'>
       >
     ) => {
       await updateStudent(studentId, patch)

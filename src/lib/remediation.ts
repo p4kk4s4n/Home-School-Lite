@@ -80,6 +80,18 @@ export function buildRemediationLinks(
       requiresParentPin: true,
     })
   } else if (subject === 'science') {
+    if (grade === 4 || grade === 5) {
+      links.push({
+        label: `CK-12 FlexBook: Grade ${grade} Science Interactive Guide`,
+        url:
+          grade === 4
+            ? 'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/'
+            : 'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/',
+        kind: 'article',
+        provider: 'CK-12 Foundation',
+        requiresParentPin: true,
+      })
+    }
     const sciQuery = encodeURIComponent(`Crash Course Kids SciShow ${cleanTopic}`)
     links.push({
       label: `YouTube: Visual Science — ${cleanTopic}`,

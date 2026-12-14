@@ -13,7 +13,7 @@
       "id": "g4-science",
       "subject": "science",
       "grade": 4,
-      "title": "Grade 4 Science",
+      "title": "Grade 4 Science (CK-12 FlexBook)",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade4/science.json"
     },
@@ -21,15 +21,23 @@
       "id": "g4-ela",
       "subject": "ela",
       "grade": 4,
-      "title": "Grade 4 Language Arts",
+      "title": "4th grade reading and vocab",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade4/ela.json"
+    },
+    {
+      "id": "g4-ela-ckla",
+      "subject": "ela",
+      "grade": 4,
+      "title": "Grade 4 Language Arts (CKLA)",
+      "credits": 1,
+      "path": "/Home-School-Lite/content/grade4/ela-ckla.json"
     },
     {
       "id": "g4-social",
       "subject": "social",
       "grade": 4,
-      "title": "Grade 4 Social Studies",
+      "title": "Grade 4 History & Geography (CKHG)",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade4/social.json"
     },
@@ -45,7 +53,7 @@
       "id": "g5-science",
       "subject": "science",
       "grade": 5,
-      "title": "Grade 5 Science",
+      "title": "Grade 5 Science (CK-12 FlexBook)",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade5/science.json"
     },
@@ -53,15 +61,23 @@
       "id": "g5-ela",
       "subject": "ela",
       "grade": 5,
-      "title": "Grade 5 English Language Arts",
+      "title": "5th grade reading, grammar, and vocab",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade5/ela.json"
+    },
+    {
+      "id": "g5-ela-ckla",
+      "subject": "ela",
+      "grade": 5,
+      "title": "Grade 5 Language Arts (CKLA)",
+      "credits": 1,
+      "path": "/Home-School-Lite/content/grade5/ela-ckla.json"
     },
     {
       "id": "g5-social",
       "subject": "social",
       "grade": 5,
-      "title": "Grade 5 Social Studies",
+      "title": "Grade 5 History & Geography (CKHG)",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade5/social.json"
     },

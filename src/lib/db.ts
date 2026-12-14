@@ -4,6 +4,7 @@ import {
   AttemptRecord,
   BackupPayload,
   ConnectedParentDevice,
+  ElaSource,
   Enrollment,
   GradeLevel,
   Student,
@@ -24,8 +25,16 @@ export function normalizeGrade(raw: unknown): GradeLevel {
   return 4
 }
 
-export function getCourseIdsForGrade(grade: GradeLevel): string[] {
-  return ALL_SUBJECTS.map((sub) => `g${grade}-${sub}`)
+export function getCourseIdsForGrade(
+  grade: GradeLevel,
+  elaSource: ElaSource = 'ckla'
+): string[] {
+  return ALL_SUBJECTS.map((sub) => {
+    if (sub === 'ela' && (grade === 4 || grade === 5) && elaSource === 'ckla') {
+      return `g${grade}-ela-ckla`
+    }
+    return `g${grade}-${sub}`
+  })
 }
 
 interface HomeSchoolDB extends DBSchema {
@@ -192,14 +201,15 @@ export async function getStudents(): Promise<Student[]> {
 
 export async function ensureEnrollmentsForGrade(
   studentId: string,
-  grade: GradeLevel
+  grade: GradeLevel,
+  elaSource: ElaSource = 'ckla'
 ): Promise<Enrollment[]> {
   const db = await getDb()
   const existing = await db.getAllFromIndex('enrollments', 'by-student', studentId)
   const existingSet = new Set(existing.map((e) => e.courseId))
   const now = new Date().toISOString()
 
-  for (const courseId of getCourseIdsForGrade(grade)) {
+  for (const courseId of getCourseIdsForGrade(grade, elaSource)) {
     if (!existingSet.has(courseId)) {
       const enrollment: Enrollment = {
         id: `${studentId}:${courseId}`,
@@ -225,6 +235,7 @@ export async function createStudent(input: {
   name: string
   avatar: string
   grade: GradeLevel
+  elaSource?: ElaSource
   studentPin?: string
   targetEndDate?: string
 }): Promise<Student> {
@@ -232,11 +243,14 @@ export async function createStudent(input: {
   const now = new Date()
   const nowIso = now.toISOString()
   const defaultTarget = new Date(now.getTime() + 180 * 86400000).toISOString().slice(0, 10)
+  const elaSource: ElaSource | undefined =
+    input.grade === 4 || input.grade === 5 ? input.elaSource ?? 'ckla' : input.elaSource
   const student: Student = {
     id: input.id || `stu-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     name: input.name.trim(),
     avatar: input.avatar,
     grade: input.grade,
+    ...(elaSource ? { elaSource } : {}),
     studentPin: (input.studentPin || '1111').trim(),
     createdAt: nowIso,
     updatedAt: nowIso,
@@ -245,13 +259,15 @@ export async function createStudent(input: {
     lastActiveDate: nowIso.slice(0, 10),
   }
   await db.put('students', student)
-  await ensureEnrollmentsForGrade(student.id, student.grade)
+  await ensureEnrollmentsForGrade(student.id, student.grade, student.elaSource ?? 'ckla')
   return student
 }
 
 export async function updateStudent(
   studentId: string,
-  patch: Partial<Pick<Student, 'name' | 'avatar' | 'grade' | 'studentPin' | 'targetEndDate'>>
+  patch: Partial<
+    Pick<Student, 'name' | 'avatar' | 'grade' | 'elaSource' | 'studentPin' | 'targetEndDate'>
+  >
 ): Promise<Student> {
   const db = await getDb()
   const existing = await db.get('students', studentId)
@@ -266,7 +282,7 @@ export async function updateStudent(
     id: existing.id,
   }
   await db.put('students', updated)
-  await ensureEnrollmentsForGrade(updated.id, updated.grade)
+  await ensureEnrollmentsForGrade(updated.id, updated.grade, updated.elaSource ?? 'ckla')
   return updated
 }
 
@@ -486,7 +502,7 @@ export async function importBackupData(rawPayload: unknown): Promise<{
   await tx.done
 
   for (const s of payload.students) {
-    await ensureEnrollmentsForGrade(s.id, normalizeGrade(s.grade))
+    await ensureEnrollmentsForGrade(s.id, normalizeGrade(s.grade), s.elaSource ?? 'ckla')
   }
 
   return {
@@ -710,7 +726,7 @@ export async function mergeFamilyPayload(rawRemote: unknown): Promise<{
   await tx.done
 
   for (const s of studentMap.values()) {
-    await ensureEnrollmentsForGrade(s.id, s.grade)
+    await ensureEnrollmentsForGrade(s.id, s.grade, s.elaSource ?? 'ckla')
   }
 
   return {

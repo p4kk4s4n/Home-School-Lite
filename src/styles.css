@@ -1152,6 +1152,88 @@ input[type="range"] {
   margin-top: 0.3rem;
 }
 
+.reading-paragraph {
+  margin: 0 0 0.75rem;
+}
+
+.reading-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.vocab-section {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.vocab-section h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.65rem;
+}
+
+.vocab-card {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.86rem;
+}
+
+.vocab-card strong {
+  color: var(--primary-bright);
+  font-size: 0.9rem;
+}
+
+.attribution-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.curriculum-source-selector {
+  padding: 0.85rem 1rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.source-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.65rem;
+}
+
+.source-option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.source-option-card.source-option-active {
+  border-color: var(--primary-bright);
+}
+
+.source-option-card p {
+  margin: 0.2rem 0 0;
+}
+
 .reading-body {
   font-size: 1.02rem;
   line-height: 1.7;

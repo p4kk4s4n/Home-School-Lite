@@ -9,6 +9,7 @@ import { Layout } from '../components/Layout'
 import { DashboardPage } from '../pages/DashboardPage'
 import { CoursePage } from '../pages/CoursePage'
 import { LessonPage } from '../pages/LessonPage'
+import { SettingsPage } from '../pages/SettingsPage'
 import {
   isNotificationSupported,
   getNotificationPermission,
@@ -46,13 +47,18 @@ const mockUpdateAppSettings = vi.fn().mockImplementation((patch) => {
   mockSettings = { ...mockSettings, ...patch }
   return Promise.resolve()
 })
+const mockEditStudent = vi.fn().mockImplementation((_id, patch) => {
+  mockActiveStudent = { ...mockActiveStudent, ...patch }
+  return Promise.resolve()
+})
 
+let mockActiveStudent: Student = mockStudent
 const mockCourse = getCourseById('g6-math', true)!
 
 vi.mock('../context/AppContext', () => ({
   useApp: () => ({
-    activeStudent: mockStudent,
-    students: [mockStudent],
+    activeStudent: mockActiveStudent,
+    students: [mockActiveStudent],
     activeCourses: [mockCourse],
     allCourses: [mockCourse],
     attempts: [],
@@ -61,9 +67,10 @@ vi.mock('../context/AppContext', () => ({
     isParentUnlocked: true,
     isQuizInProgress: false,
     setIsQuizInProgress: vi.fn(),
+    editStudent: mockEditStudent,
     updateAppSettings: mockUpdateAppSettings,
     submitAttempt: vi.fn(),
-    updateStatus: { updateAvailable: false, currentVersion: '1.11.0' },
+    updateStatus: { updateAvailable: false, currentVersion: '1.14.0' },
     applyUpdateNow: vi.fn(),
   }),
 }))
@@ -72,6 +79,7 @@ describe('Color Schemes, Aspect-Ratio Sizing & UX Streamlining Suite', () => {
   beforeEach(() => {
     cleanup()
     vi.clearAllMocks()
+    mockActiveStudent = mockStudent
     mockSettings = {
       ...DEFAULT_SETTINGS,
       colorScheme: 'daylight',
@@ -319,5 +327,57 @@ describe('Color Schemes, Aspect-Ratio Sizing & UX Streamlining Suite', () => {
     expect(popover).not.toBeNull()
     expect(popover).toHaveTextContent(/Quick 3-Step Tip/i)
     expect(videoStage).toContainElement(popover as HTMLElement)
+  })
+
+  it('renders provider-aware CK-12 and CKLA LessonPage cards and Grades 4-5 Settings ELA toggle', () => {
+    // 1. CK-12 Science LessonPage renders FlexBook CTA, Open Adapted Reading Notes, vocabulary & attribution
+    render(
+      <MemoryRouter initialEntries={['/course/g4-science/lesson/g4-sci-u1-l1']}>
+        <Routes>
+          <Route path="/course/:courseId/lesson/:lessonId" element={<LessonPage />} />
+        </Routes>
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('link', { name: /Open CK-12 FlexBook Lesson/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Open Adapted Reading Notes/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Key Vocabulary/i })).toBeInTheDocument()
+    expect(screen.getByText(/CK-12 Foundation/i)).toBeInTheDocument()
+
+    cleanup()
+
+    // 2. CKLA LessonPage renders Student Reader CTA, readerRef pill & CC BY-NC-SA attribution
+    render(
+      <MemoryRouter initialEntries={['/course/g4-ela-ckla/lesson/g4-ckla-u1-l1']}>
+        <Routes>
+          <Route path="/course/:courseId/lesson/:lessonId" element={<LessonPage />} />
+        </Routes>
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('link', { name: /Open Official Student Reader/i })).toBeInTheDocument()
+    expect(screen.getAllByText(/Brown Girl Dreaming/i).length).toBeGreaterThan(0)
+    expect(screen.getByText(/Core Knowledge Foundation/i)).toBeInTheDocument()
+
+    cleanup()
+
+    // 3. SettingsPage shows Grades 4-5 ELA toggle for Grade 4 student and hides it for Grade 6
+    mockActiveStudent = { ...mockStudent, grade: 4, elaSource: 'ckla' }
+    render(
+      <MemoryRouter>
+        <SettingsPage />
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('radiogroup', { name: /Grades 4-5 ELA Curriculum Source/i })).toBeInTheDocument()
+    const khanRadio = screen.getByRole('radio', { name: /Khan Academy Reading & Vocab/i })
+    fireEvent.click(khanRadio)
+    expect(mockEditStudent).toHaveBeenCalledWith(mockActiveStudent.id, { elaSource: 'khan' })
+
+    cleanup()
+    mockActiveStudent = { ...mockStudent, grade: 6 }
+    render(
+      <MemoryRouter>
+        <SettingsPage />
+      </MemoryRouter>
+    )
+    expect(screen.queryByRole('radiogroup', { name: /Grades 4-5 ELA Curriculum Source/i })).toBeNull()
   })
 })

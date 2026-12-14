@@ -3,7 +3,7 @@ import { GRADE_5_COURSES } from '../data/grade5Content'
 import { GRADE_6_COURSES } from '../data/grade6Content'
 import { GRADE_7_COURSES } from '../data/grade7Content'
 import { GRADE_8_COURSES } from '../data/grade8Content'
-import { Course, GradeLevel, Lesson, LessonAssignment, Unit } from '../types'
+import { Course, ElaSource, GradeLevel, Lesson, LessonAssignment, Unit } from '../types'
 import { getLessonRemediation } from './remediation'
 
 export function getLessonAssignment(lesson: Lesson): LessonAssignment {
@@ -39,6 +39,14 @@ export function getLessonAssignment(lesson: Lesson): LessonAssignment {
   }
 
   const partPrefix = lesson.partOf ? `[${lesson.partOf}] ` : ''
+  const url = lesson.videoUrl || ''
+  const isCk12 = url.includes('ck12.org')
+  const isCoreKnowledge = url.includes('coreknowledge.org')
+  const sourceInstruction = isCk12
+    ? `Open the linked CK-12 FlexBook lesson ("${lesson.videoTitle}") or read the adapted study notes below for "${principleTitles}" (${standardsList}).`
+    : isCoreKnowledge
+    ? `${lesson.readerRef ? `Read ${lesson.readerRef} in the official Student Reader` : 'Open the Core Knowledge unit reader'} ("${lesson.videoTitle}") or use the adapted chapter notes below for "${principleTitles}" (${standardsList}).`
+    : `Open the linked Khan Academy resource and watch the single video matching "${principleTitles}" (${standardsList}). Stop after that 1 video and return here.`
 
   return {
     scopeSummary: `${partPrefix}Micro-Lesson Scope (~${lesson.estimatedMinutes} min total): Complete ONLY the 3 bite-sized steps below for "${principleTitles}" (${standardsList}), then return to this tab for your randomized Mastery Check.`,
@@ -46,8 +54,11 @@ export function getLessonAssignment(lesson: Lesson): LessonAssignment {
       {
         id: `${lesson.id}-step-1-video`,
         type: 'video',
-        title: `Step 1: Watch 1 Short Video — ${lesson.videoTitle}`,
-        description: `Open the linked Khan Academy resource and watch the single video matching "${principleTitles}" (${standardsList}). Stop after that 1 video and return here.`,
+        title:
+          isCk12 || isCoreKnowledge
+            ? `Step 1: Read & Explore — ${lesson.videoTitle}${lesson.readerRef ? ` (${lesson.readerRef})` : ''}`
+            : `Step 1: Watch 1 Short Video — ${lesson.videoTitle}`,
+        description: sourceInstruction,
         estimatedMinutes: Math.max(4, Math.round(lesson.estimatedMinutes * 0.45)),
         url: lesson.videoUrl,
       },
@@ -145,16 +156,23 @@ export const ALL_COURSES: Course[] = enrichCourseAssignments([
 ])
 
 /**
- * Returns all 4 subject courses (Math, Science, ELA, Social Studies)
- * for the active student's configured grade level.
+ * Returns all 4 active subject courses (Math, Science, ELA, Social Studies)
+ * for the active student's configured grade level and ELA track.
  */
 export function getCoursesForGrade(
   grade: GradeLevel,
-  includeOhioAdjustments = true
+  includeOhioAdjustments = true,
+  elaSource: ElaSource = 'ckla'
 ): Course[] {
-  return ALL_COURSES.filter((c) => c.grade === grade).map((c) =>
-    filterCourseForOhio(c, includeOhioAdjustments)
-  )
+  const gradeCourses = ALL_COURSES.filter((c) => c.grade === grade)
+  const selected =
+    grade === 4 || grade === 5
+      ? gradeCourses.filter((c) => {
+          if (c.subject !== 'ela') return true
+          return elaSource === 'ckla' ? c.id === `g${grade}-ela-ckla` : c.id === `g${grade}-ela`
+        })
+      : gradeCourses
+  return selected.map((c) => filterCourseForOhio(c, includeOhioAdjustments))
 }
 
 export function getCourseById(

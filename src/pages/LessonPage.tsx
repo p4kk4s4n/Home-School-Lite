@@ -569,89 +569,194 @@ export const LessonPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="video-stage">
-            <div className="video-stage-visual">
-              <div className="video-play-badge">▶</div>
-              <div className="video-stage-text">
-                <span className="badge badge-glass">
-                  Targeted External Video / Activity (1 Micro-Segment Only)
-                </span>
-                <h3>{lesson.videoTitle}</h3>
-                <p>
-                  Scope Rule: Complete only the single segment for{' '}
-                  <strong>
-                    {lesson.principles.map((p) => p.title).join(' & ')}
-                  </strong>{' '}
-                  (do not complete the entire external unit), then return here
-                  for your graded Mastery Check.
-                </p>
-                <div className="video-stage-actions">
-                  <a
-                    href={lesson.videoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-accent"
-                    onClick={markFirstActivityStepComplete}
-                  >
-                    Open Video Lesson in New Tab ↗
-                  </a>
-                  <a
-                    href={buildKhanSearchUrl(
-                      lesson.title,
-                      lesson.videoTitle,
-                      course?.title
+          {(() => {
+            const provider =
+              course.curriculumProvider ??
+              (lesson.videoUrl.includes('ck12.org')
+                ? 'ck12'
+                : lesson.videoUrl.includes('coreknowledge.org')
+                ? 'ckhg'
+                : 'khan')
+            const isCk12 = provider === 'ck12'
+            const isCoreKnowledge = provider === 'ckhg' || provider === 'ckla'
+            return (
+              <div className="video-stage">
+                <div className="video-stage-visual">
+                  <div className="video-play-badge">{isCk12 || isCoreKnowledge ? '📖' : '▶'}</div>
+                  <div className="video-stage-text">
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+                      <span className="badge badge-glass">
+                        {isCk12
+                          ? 'CK-12 Digital FlexBook 2.0 Lesson'
+                          : provider === 'ckla'
+                          ? 'Core Knowledge Language Arts (CKLA) Chapter'
+                          : isCoreKnowledge
+                          ? 'Core Knowledge History & Geography (CKHG) Chapter'
+                          : 'Targeted External Video / Activity (1 Micro-Segment Only)'}
+                      </span>
+                      {lesson.readerRef && (
+                        <span className="badge badge-glass reader-ref-pill">
+                          📄 {lesson.readerRef}
+                        </span>
+                      )}
+                    </div>
+                    <h3>{lesson.videoTitle}</h3>
+                    <p>
+                      Scope Rule: Complete only the single segment for{' '}
+                      <strong>
+                        {lesson.principles.map((p) => p.title).join(' & ')}
+                      </strong>{' '}
+                      (do not complete unrelated chapters), then return here
+                      for your graded Mastery Check.
+                    </p>
+                    <div className="video-stage-actions">
+                      <a
+                        href={lesson.videoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-accent"
+                        onClick={markFirstActivityStepComplete}
+                      >
+                        {isCk12
+                          ? 'Open CK-12 FlexBook Lesson ↗'
+                          : isCoreKnowledge
+                          ? 'Open Official Student Reader / Unit Page ↗'
+                          : 'Open Video Lesson in New Tab ↗'}
+                      </a>
+                      {isCk12 || isCoreKnowledge ? (
+                        <button
+                          type="button"
+                          className="btn btn-khan-search"
+                          onClick={() => {
+                            markFirstActivityStepComplete()
+                            setIsTextbookOpen(true)
+                          }}
+                        >
+                          {isCk12 ? '📖 Open Adapted Reading Notes' : '📖 Open In-App Reading Notes'}
+                        </button>
+                      ) : (
+                        <a
+                          href={buildKhanSearchUrl(
+                            lesson.title,
+                            lesson.videoTitle,
+                            course?.title
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-khan-search"
+                          onClick={markFirstActivityStepComplete}
+                        >
+                          🔍 Search on Khan ↗
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        className="btn btn-khan-help"
+                        aria-label={
+                          isCk12
+                            ? 'How to use CK-12 FlexBook lesson'
+                            : isCoreKnowledge
+                            ? 'How to use Core Knowledge Student Reader'
+                            : 'How to use Khan Search fallback'
+                        }
+                        aria-expanded={showKhanHelp}
+                        aria-controls={`khan-help-popover-${lesson.id}`}
+                        title="Lesson reading & activity guide"
+                        onClick={() => setShowKhanHelp((prev) => !prev)}
+                      >
+                        ?
+                      </button>
+                    </div>
+                    {showKhanHelp && (
+                      <div
+                        id={`khan-help-popover-${lesson.id}`}
+                        className="khan-help-popover"
+                        role="region"
+                        aria-label="Lesson resource guide"
+                      >
+                        {isCk12 ? (
+                          <>
+                            <strong>Quick 3-Step Guide for CK-12 FlexBook 2.0:</strong>
+                            <ol>
+                              <li>
+                                Click <strong>Open CK-12 FlexBook Lesson ↗</strong> to view the official FlexBook text, PLIX interactives, or science simulation.
+                              </li>
+                              <li>
+                                Prefer offline-ready reading? Click <strong>📖 Open Adapted Reading Notes</strong> or scroll down to read the plain-language lesson notes and vocabulary.
+                              </li>
+                              <li>
+                                Return here when finished and click <strong>Start Randomized Mastery Check</strong>.
+                              </li>
+                            </ol>
+                          </>
+                        ) : isCoreKnowledge ? (
+                          <>
+                            <strong>Quick 3-Step Guide for Core Knowledge Student Readers:</strong>
+                            <ol>
+                              <li>
+                                Read the in-app <strong>Adapted Reading Notes</strong> below (or open the <strong>Textbook</strong> side panel) for the chapter summary and vocabulary.
+                              </li>
+                              <li>
+                                Optionally click <strong>Open Official Student Reader / Unit Page ↗</strong> to download the free illustrated unit PDF on Core Knowledge and read <strong>{lesson.readerRef || lesson.videoTitle}</strong>.
+                              </li>
+                              <li>
+                                Return here when finished and complete your <strong>Mastery Check</strong>.
+                              </li>
+                            </ol>
+                          </>
+                        ) : (
+                          <>
+                            <strong>
+                              Quick 3-Step Tip if Khan Academy Shows an &ldquo;Oops&rdquo; Screen:
+                            </strong>
+                            <ol>
+                              <li>
+                                Click <strong>Open Video Lesson in New Tab ↗</strong> first to jump straight to the mapped Khan Academy lesson or topic page.
+                              </li>
+                              <li>
+                                If Khan moved or renamed that page, click{' '}
+                                <strong>🔍 Search on Khan ↗</strong> to search directly for{' '}
+                                <strong>&ldquo;{lesson.videoTitle || lesson.title}&rdquo;</strong>.
+                              </li>
+                              <li>
+                                Open the matching video (▶) or practice exercise, complete only this single micro-topic, and return here for your Mastery Check.
+                              </li>
+                            </ol>
+                          </>
+                        )}
+                      </div>
                     )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-khan-search"
-                    onClick={markFirstActivityStepComplete}
-                  >
-                    🔍 Search on Khan ↗
-                  </a>
-                  <button
-                    type="button"
-                    className="btn btn-khan-help"
-                    aria-label="How to use Khan Search fallback"
-                    aria-expanded={showKhanHelp}
-                    aria-controls={`khan-help-popover-${lesson.id}`}
-                    title="How to use Khan Search if a video moved"
-                    onClick={() => setShowKhanHelp((prev) => !prev)}
-                  >
-                    ?
-                  </button>
-                </div>
-                {showKhanHelp && (
-                  <div
-                    id={`khan-help-popover-${lesson.id}`}
-                    className="khan-help-popover"
-                    role="region"
-                    aria-label="Khan Academy Search fallback guide"
-                  >
-                    <strong>
-                      Quick 3-Step Tip if Khan Academy Shows an &ldquo;Oops&rdquo; Screen:
-                    </strong>
-                    <ol>
-                      <li>
-                        Click <strong>Open Video Lesson in New Tab ↗</strong> first to jump straight to the mapped Khan Academy lesson or topic page.
-                      </li>
-                      <li>
-                        If Khan moved or renamed that page, click{' '}
-                        <strong>🔍 Search on Khan ↗</strong> to search directly for{' '}
-                        <strong>&ldquo;{lesson.videoTitle || lesson.title}&rdquo;</strong>.
-                      </li>
-                      <li>
-                        Open the matching video (▶) or practice exercise, complete only this single micro-topic, and return here for your Mastery Check.
-                      </li>
-                    </ol>
                   </div>
-                )}
+                </div>
               </div>
-            </div>
-          </div>
+            )
+          })()}
 
           <div className="reading-section">
             <h2>Core Concept Explanation</h2>
-            <p className="reading-body">{lesson.reading}</p>
+            {lesson.reading.split(/\n\n+/).map((para, idx) => (
+              <p key={idx} className="reading-body reading-paragraph">
+                {para}
+              </p>
+            ))}
+            {lesson.keyVocabulary && lesson.keyVocabulary.length > 0 && (
+              <div className="vocab-section">
+                <h3>Key Vocabulary</h3>
+                <div className="vocab-grid">
+                  {lesson.keyVocabulary.map((item) => (
+                    <div key={item.term} className="vocab-card">
+                      <strong>{item.term}</strong>
+                      <span>{item.definition}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {(lesson.attribution || course.attribution) && (
+              <p className="attribution-note">
+                {lesson.attribution || course.attribution}
+              </p>
+            )}
           </div>
 
           <div className="principles-section">

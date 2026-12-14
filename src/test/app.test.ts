@@ -71,17 +71,20 @@ import {
 import {
   buildKhanSearchUrl,
   getCanonicalKhanUnitUrl,
+  getCanonicalUnitUrl,
   validateCurriculumUrl,
+  VERIFIED_CK12_URLS,
+  VERIFIED_CORE_KNOWLEDGE_URLS,
   VERIFIED_KHAN_URLS,
   VERIFIED_OHIO_URLS,
 } from '../lib/khanUrlValidator'
 
 // Ensure public/content/*.json files are emitted and stay synchronized with ALL_COURSES
 describe('Content Catalog, Plain-Language Standard, Ohio Opt-Out & Remediation', () => {
-  it('validates public/content/index.json and all 20 courses across Grades 4, 5, 6, 7 & 8', () => {
+  it('validates public/content/index.json and all 22 courses across Grades 4, 5, 6, 7 & 8', () => {
     expect(contentIndex.appId).toBe(APP_ID)
-    expect(contentIndex.courses).toHaveLength(20)
-    expect(ALL_COURSES).toHaveLength(20)
+    expect(contentIndex.courses).toHaveLength(22)
+    expect(ALL_COURSES).toHaveLength(22)
 
     for (const grade of SUPPORTED_GRADES) {
       expect(getCoursesForGrade(grade).map((c) => c.subject).sort()).toEqual([
@@ -91,6 +94,10 @@ describe('Content Catalog, Plain-Language Standard, Ohio Opt-Out & Remediation',
         'social',
       ])
     }
+    expect(getCoursesForGrade(4, true, 'ckla').map((c) => c.id)).toContain('g4-ela-ckla')
+    expect(getCoursesForGrade(4, true, 'khan').map((c) => c.id)).toContain('g4-ela')
+    expect(getCoursesForGrade(5, true, 'ckla').map((c) => c.id)).toContain('g5-ela-ckla')
+    expect(getCoursesForGrade(5, true, 'khan').map((c) => c.id)).toContain('g5-ela')
   })
 
   it('enforces Plain-Language Standard across all 20 courses (bank questions and math generators)', () => {
@@ -488,7 +495,7 @@ describe('Sequential Unlock Progress, Student Grade Switching & Backup Round-Tri
 
     const g4Enrollments = await getStudentEnrollments(student.id)
     expect(g4Enrollments.map((e) => e.courseId).sort()).toEqual([
-      'g4-ela',
+      'g4-ela-ckla',
       'g4-math',
       'g4-science',
       'g4-social',
@@ -514,8 +521,9 @@ describe('Sequential Unlock Progress, Student Grade Switching & Backup Round-Tri
     for (const targetGrade of [5, 6, 7, 8] as const) {
       const switched = await updateStudent(student.id, { grade: targetGrade })
       expect(switched.grade).toBe(targetGrade)
+      const expectedElaId = targetGrade === 5 ? 'g5-ela-ckla' : `g${targetGrade}-ela`
       expect(getCoursesForGrade(switched.grade).map((c) => c.id).sort()).toEqual([
-        `g${targetGrade}-ela`,
+        expectedElaId,
         `g${targetGrade}-math`,
         `g${targetGrade}-science`,
         `g${targetGrade}-social`,
@@ -525,6 +533,14 @@ describe('Sequential Unlock Progress, Student Grade Switching & Backup Round-Tri
     // Verify getStudents() preserves Grade 8 (does not coerce to 4)
     const reloadedStudents = await getStudents()
     expect(reloadedStudents.find((s) => s.id === student.id)?.grade).toBe(8)
+
+    // Switching Grade 4 ELA source to Khan adds the g4-ela enrollment while retaining separate track history
+    const switchedToKhan = await updateStudent(student.id, { grade: 4, elaSource: 'khan' })
+    expect(switchedToKhan.elaSource).toBe('khan')
+    expect(getCoursesForGrade(4, true, 'khan').map((c) => c.id)).toContain('g4-ela')
+    const afterToggleEnrollments = await getStudentEnrollments(student.id)
+    expect(afterToggleEnrollments.map((e) => e.courseId)).toContain('g4-ela')
+    expect(afterToggleEnrollments.map((e) => e.courseId)).toContain('g4-ela-ckla')
 
     // Switch back to Grade 4 and verify the Grade 4 attempt is still intact
     await updateStudent(student.id, { grade: 4 })
@@ -1194,11 +1210,20 @@ describe('Quiz Review Snapshot, Lesson Scope Checklist & Multi-Device Family Syn
     expect(g4Ela).toBeDefined()
     expect(g4Social).toBeDefined()
 
-    // 1. Validate full unit progressions matching Khan/standards scope
+    // 1. Validate full unit progressions matching CK-12 / CKHG / Khan scope
     expect(g4Math!.units.length).toBeGreaterThanOrEqual(13)
-    expect(g4Science!.units.length).toBeGreaterThanOrEqual(9)
+    expect(g4Science!.units.length).toBeGreaterThanOrEqual(7)
     expect(g4Ela!.units.length).toBeGreaterThanOrEqual(8)
-    expect(g4Social!.units.length).toBeGreaterThanOrEqual(9)
+    expect(g4Social!.units.length).toBeGreaterThanOrEqual(11)
+
+    // Verify Ohio opt-out hides Ohio units in Grade 4 Science & Social Studies while keeping CK-12 & CKHG
+    const g4NoOhio = getCoursesForGrade(4, false, 'ckla')
+    const g4SciNoOhio = g4NoOhio.find((c) => c.id === 'g4-science')!
+    const g4SocNoOhio = g4NoOhio.find((c) => c.id === 'g4-social')!
+    expect(g4SciNoOhio.units.some((u) => u.id === 'g4-sci-u5')).toBe(false)
+    expect(g4SocNoOhio.units.some((u) => u.id === 'g4-soc-u11')).toBe(false)
+    expect(g4SciNoOhio.units[0].title).toContain('Physical Science')
+    expect(g4SocNoOhio.units[0].title).toContain('Using Maps')
 
     // 2. Validate Explore units exist for all 4 subjects
     const mathExplore = g4Math!.units.find((u) => u.kind === 'explore')
@@ -1245,11 +1270,11 @@ describe('Quiz Review Snapshot, Lesson Scope Checklist & Multi-Device Family Syn
     expect(g5Ela).toBeDefined()
     expect(g5Social).toBeDefined()
 
-    // 1. Validate full unit progressions matching Khan/standards scope
+    // 1. Validate full unit progressions matching CK-12 / CKHG / Khan scope
     expect(g5Math!.units.length).toBeGreaterThanOrEqual(11)
-    expect(g5Science!.units.length).toBeGreaterThanOrEqual(8)
+    expect(g5Science!.units.length).toBeGreaterThanOrEqual(6)
     expect(g5Ela!.units.length).toBeGreaterThanOrEqual(7)
-    expect(g5Social!.units.length).toBeGreaterThanOrEqual(8)
+    expect(g5Social!.units.length).toBeGreaterThanOrEqual(11)
 
     // 2. Validate Explore units exist for all 4 subjects
     const mathExplore = g5Math!.units.find((u) => u.kind === 'explore')
@@ -1258,9 +1283,9 @@ describe('Quiz Review Snapshot, Lesson Scope Checklist & Multi-Device Family Syn
     const socExplore = g5Social!.units.find((u) => u.kind === 'explore')
 
     expect(mathExplore?.exploreItems?.length).toBeGreaterThanOrEqual(4)
-    expect(sciExplore?.exploreItems?.length).toBeGreaterThanOrEqual(4)
+    expect(sciExplore?.exploreItems?.length).toBeGreaterThanOrEqual(3)
     expect(elaExplore?.exploreItems?.length).toBeGreaterThanOrEqual(3)
-    expect(socExplore?.exploreItems?.length).toBeGreaterThanOrEqual(3)
+    expect(socExplore?.exploreItems?.length).toBeGreaterThanOrEqual(2)
 
     // 3. Verify Explore and Teacher Resource units are excluded from grading and course progress
     const mockProgress = computeCourseProgress(g5Science!, [], 80)
@@ -1602,7 +1627,28 @@ describe('Quiz Review Snapshot, Lesson Scope Checklist & Multi-Device Family Syn
       'https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-ratios-prop-topic'
     )
     expect(VERIFIED_KHAN_URLS.size).toBeGreaterThan(300)
+    expect(VERIFIED_CK12_URLS.size).toBeGreaterThanOrEqual(15)
+    expect(VERIFIED_CORE_KNOWLEDGE_URLS.size).toBeGreaterThanOrEqual(30)
     expect(VERIFIED_OHIO_URLS.size).toBeGreaterThanOrEqual(10)
+
+    // Verify CK-12 Science, CKHG Social Studies & CKLA ELA provider metadata and unit links
+    const g4SciCk12 = getCourseById('g4-science')!
+    const g5SciCk12 = getCourseById('g5-science')!
+    const g4SocCkhg = getCourseById('g4-social')!
+    const g5SocCkhg = getCourseById('g5-social')!
+    const g4Ckla = getCourseById('g4-ela-ckla')!
+    const g5Ckla = getCourseById('g5-ela-ckla')!
+
+    expect(g4SciCk12.curriculumProvider).toBe('ck12')
+    expect(g5SciCk12.curriculumProvider).toBe('ck12')
+    expect(g4SocCkhg.curriculumProvider).toBe('ckhg')
+    expect(g5SocCkhg.curriculumProvider).toBe('ckhg')
+    expect(g4Ckla.curriculumProvider).toBe('ckla')
+    expect(g5Ckla.curriculumProvider).toBe('ckla')
+
+    expect(getCanonicalUnitUrl(g4SciCk12.units[0], g4SciCk12)?.label).toBe('↗ CK-12 FlexBook')
+    expect(getCanonicalUnitUrl(g4SocCkhg.units[0], g4SocCkhg)?.label).toBe('↗ CKHG Reader')
+    expect(getCanonicalUnitUrl(g4Ckla.units[0], g4Ckla)?.label).toBe('↗ CKLA Reader')
 
     const fallbackSearch = buildKhanSearchUrl(
       'Lesson 2: Basic Ratios',

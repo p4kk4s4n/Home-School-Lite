@@ -1,4 +1,4 @@
-import type { Course, Unit } from '../types'
+import type { Course, CurriculumProvider, Unit } from '../types'
 
 /**
  * Curated allowlist of live, sitemap-indexed US Khan Academy URLs
@@ -430,6 +430,88 @@ export const VERIFIED_OHIO_URLS: ReadonlySet<string> = new Set([
  * Safe third-party educational simulation, archive, and media hosts allowed in
  * explore items, teacher resources, and supplemental curriculum links.
  */
+/**
+ * Verified live CK-12 Foundation FlexBook 2.0 URLs for Grades 4 & 5 Science.
+ */
+export const VERIFIED_CK12_URLS: ReadonlySet<string> = new Set([
+  'https://www.ck12.org/elementary-science/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/section/1.3/primary/lesson/forms-and-changes-of-energy-%3A%3Aof%3A%3A-introduction-to-energy-%3A%3Aof%3A%3A-ck-12-physical-science-for-middle-school-scigr4/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/section/1.7/primary/lesson/reflection-of-light-scigr4/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/section/1.10/primary/lesson/electric-current-%3A%3Aof%3A%3A-electricity-%3A%3Aof%3A%3A-ck-12-physical-science-for-middle-school-scigr4/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/section/1.11/primary/lesson/electric-circuits-%3A%3Aof%3A%3A-electricity-%3A%3Aof%3A%3A-ck-12-physical-science-for-middle-school-scigr4/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/section/2.1/primary/lesson/introduction-to-earths-surface-%3A%3Aof%3A%3A-ms-studying-earth%E2%80%99s-surface-%3A%3Aof%3A%3A-ck-12-earth-science-for-middle-school-scigr4/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/section/2.4/primary/lesson/fossils-%3A%3Aof%3A%3A-ms-evidence-about-earth%E2%80%99s-past-%3A%3Aof%3A%3A-ck-12-earth-science-for-middle-school-scigr4/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/section/2.5/primary/lesson/weathering-%3A%3Aof%3A%3A-ms-weathering-and-formation-of-soil-%3A%3Aof%3A%3A-ck-12-earth-science-for-middle-school-scigr4/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/section/2.8/primary/lesson/erosion-and-deposition-by-gravity-%3A%3Aof%3A%3A-ms-erosion-and-deposition-%3A%3Aof%3A%3A-ck-12-earth-science-for-middle-school-scigr4/',
+  'https://www.ck12.org/book/ck-12-fourth-grade-science/section/3.0/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/section/3.2/primary/lesson/nervous-system-scigr4/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-science/section/3.7/primary/lesson/the-skeletal-system-%3A%3Aof%3A%3A-ms-skin-bones-and-muscles-%3A%3Aof%3A%3A-ck-12-life-science-for-middle-school-scigr4/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/1.1/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/1.3/primary/lesson/matter-mass-and-volume-scigr5/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/1.11/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/2.1/primary/lesson/water-on-earth-scigr5/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/2.4/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/2.10/primary/lesson/gravity-%3A%3Aof%3A%3A-forces-%3A%3Aof%3A%3A-ck-12-physical-science-for-middle-school-scigr5/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/2.11/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/3.2/primary/lesson/the-flow-of-energy-in-an-ecosystem-scigr5/',
+])
+
+/**
+ * Verified live Core Knowledge Foundation (CKHG & CKLA) unit and reader URLs.
+ */
+export const VERIFIED_CORE_KNOWLEDGE_URLS: ReadonlySet<string> = new Set([
+  'https://www.coreknowledge.org',
+  'https://www.coreknowledge.org/product/ckhg-grade-4-student-reader/',
+  'https://www.coreknowledge.org/product/ckhg-grade-4-complete-grade-level-set/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-01-using-maps/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-02-world-mountains/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-03-medieval-europe/',
+  'https://www.coreknowledge.org/product/early-islamic-civilizations-african-kingdoms-ckhg-student-reader/',
+  'https://www.coreknowledge.org/wp-content/uploads/2017/08/CKHG_G4_B2_IslamicCivilizationsAfricanKingdoms_SR_ONLINE.pdf',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-05-early-medieval-african-kingdoms/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-06-dynasties-china/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-07-american-revolution/',
+  'https://www.coreknowledge.org/product/american-revolution-ckhg-student-reader/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-09-early-presidents/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-10-american-reformers/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-11-understanding-civics/',
+  'https://www.coreknowledge.org/product/ckhg-grade-5-student-reader-set/',
+  'https://www.coreknowledge.org/product/world-lakes-ckhg-student-reader/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-02-maya-aztec-inca-civilizations/',
+  'https://www.coreknowledge.org/product/age-exploration-ckhg-student-reader/',
+  'https://www.coreknowledge.org/product/renaissance-englands-golden-age-ckhg-student-reader/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-05-reformation/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-06-england-golden-age/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-07-early-russia/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-08-feudal-japan/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-09-geography-united-states/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-10-westward-expansion-civil-war/',
+  'https://www.coreknowledge.org/wp-content/uploads/2017/08/CKHG_G5_U10_WestwardExpBefore_TG.pdf',
+  'https://www.coreknowledge.org/product/civil-war-ckhg-student-reader/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-13-native-americans-cultures-conflicts/',
+  'https://www.coreknowledge.org/wp-content/uploads/2017/03/G4_CKLA_Detailed_ScopeSequence.pdf',
+  'https://www.coreknowledge.org/wp-content/uploads/2017/03/G5_CKLA_Detailed_ScopeSequence.pdf',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-1-brown-girl-dreaming/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-2-middle-ages/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-4-listen-my-children-poetry/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-5-geology/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-6-american-revolution/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-7-united-states-constitution/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-8-treasure-island/',
+  'https://www.coreknowledge.org/free-resource/core-classics-series/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-1-they-call-me-guero-g5/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-2-early-american-civilizations/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-3-adventures-of-dondon-quixote/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-4-the-renaissance/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-5-a-midsummer-nights-dream/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-6-the-reformation/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-7-poetry/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-8-native-americans/',
+  'https://www.coreknowledge.org/wp-content/uploads/2020/08/CKLA_G5U8_Native-Americans_AB.pdf',
+])
+
 export const ALLOWED_EXTERNAL_HOSTS: ReadonlySet<string> = new Set([
   'phet.colorado.edu',
   'apps.mathlearningcenter.org',
@@ -453,6 +535,9 @@ export const ALLOWED_EXTERNAL_HOSTS: ReadonlySet<string> = new Set([
   'ohiodnr.gov',
   'www.ohiohistory.org',
   'ohiomemory.org',
+  'flexbooks.ck12.org',
+  'www.ck12.org',
+  'www.coreknowledge.org',
 ])
 
 const BANNED_URL_PATTERNS: readonly { pattern: RegExp; reason: string }[] = [
@@ -503,18 +588,48 @@ export function buildKhanSearchUrl(
   return `https://www.khanacademy.org/search?page_search_query=${encodeURIComponent(query.trim())}`
 }
 
+export interface CanonicalUnitLink {
+  url: string
+  label: string
+  provider: CurriculumProvider
+}
+
 /**
- * Resolves the verified parent Khan Academy unit (or course) overview URL for a
- * curriculum unit, stripping leaf /v/, /a/, /e/ segments so the "Khan Unit" button
- * lands on the unit playlist instead of a single video or search URL.
+ * Resolves the verified parent curriculum unit or reader landing URL for any unit
+ * (Khan Academy, CK-12 FlexBook, CKHG, or CKLA).
  */
-export function getCanonicalKhanUnitUrl(
+export function getCanonicalUnitUrl(
   unit: Pick<Unit, 'lessons'>,
-  course?: Pick<Course, 'externalCourseLinks'>
-): string | null {
-  const allKhanUrls = (unit.lessons ?? [])
+  course?: Pick<Course, 'externalCourseLinks' | 'curriculumProvider'>
+): CanonicalUnitLink | null {
+  const provider = course?.curriculumProvider
+  const lessonUrls = (unit.lessons ?? [])
     .map((l) => l.videoUrl)
-    .filter((u): u is string => Boolean(u && u.startsWith('https://www.khanacademy.org/')))
+    .filter((u): u is string => Boolean(u))
+
+  if (provider === 'ck12' || lessonUrls.some((u) => u.includes('ck12.org'))) {
+    const firstCk12 = lessonUrls.find((u) => VERIFIED_CK12_URLS.has(u))
+    const courseCk12 = course?.externalCourseLinks?.find((l) => VERIFIED_CK12_URLS.has(l.url))?.url
+    const target = courseCk12 ?? firstCk12 ?? null
+    return target ? { url: target, label: '↗ CK-12 FlexBook', provider: 'ck12' } : null
+  }
+
+  if (
+    provider === 'ckhg' ||
+    provider === 'ckla' ||
+    lessonUrls.some((u) => u.includes('coreknowledge.org'))
+  ) {
+    const resolvedProvider: CurriculumProvider = provider === 'ckla' ? 'ckla' : 'ckhg'
+    const firstCk = lessonUrls.find((u) => VERIFIED_CORE_KNOWLEDGE_URLS.has(u))
+    const courseCk = course?.externalCourseLinks?.find((l) =>
+      VERIFIED_CORE_KNOWLEDGE_URLS.has(l.url)
+    )?.url
+    const target = firstCk ?? courseCk ?? null
+    const label = resolvedProvider === 'ckla' ? '↗ CKLA Reader' : '↗ CKHG Reader'
+    return target ? { url: target, label, provider: resolvedProvider } : null
+  }
+
+  const allKhanUrls = lessonUrls.filter((u) => u.startsWith('https://www.khanacademy.org/'))
 
   if (allKhanUrls.length === 0) {
     return null
@@ -549,13 +664,30 @@ export function getCanonicalKhanUnitUrl(
   }
 
   if (counts.size > 0) {
-    return [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0]
+    return {
+      url: [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0],
+      label: '↗ Khan Unit',
+      provider: 'khan',
+    }
   }
 
   const courseKhan = course?.externalCourseLinks?.find(
     (link) => link.url.startsWith('https://www.khanacademy.org/') && VERIFIED_KHAN_URLS.has(link.url)
   )
-  return courseKhan?.url ?? allKhanUrls[0]
+  const fallbackUrl = courseKhan?.url ?? allKhanUrls[0]
+  return fallbackUrl ? { url: fallbackUrl, label: '↗ Khan Unit', provider: 'khan' } : null
+}
+
+/**
+ * Backward-compatible wrapper that returns the Khan Academy unit playlist URL
+ * (used when callers only expect Khan unit links or raw string href).
+ */
+export function getCanonicalKhanUnitUrl(
+  unit: Pick<Unit, 'lessons'>,
+  course?: Pick<Course, 'externalCourseLinks' | 'curriculumProvider'>
+): string | null {
+  const res = getCanonicalUnitUrl(unit, course)
+  return res?.provider === 'khan' ? res.url : null
 }
 
 /**
@@ -612,6 +744,20 @@ export function validateCurriculumUrl(
   ) {
     if (!VERIFIED_OHIO_URLS.has(url)) {
       return { valid: false, reason: `${context}: Unverified Ohio primary URL "${url}"` }
+    }
+    return { valid: true }
+  }
+
+  if (parsed.hostname.endsWith('ck12.org')) {
+    if (!VERIFIED_CK12_URLS.has(url)) {
+      return { valid: false, reason: `${context}: Unverified CK-12 FlexBook URL "${url}"` }
+    }
+    return { valid: true }
+  }
+
+  if (parsed.hostname.endsWith('coreknowledge.org')) {
+    if (!VERIFIED_CORE_KNOWLEDGE_URLS.has(url)) {
+      return { valid: false, reason: `${context}: Unverified Core Knowledge URL "${url}"` }
     }
     return { valid: true }
   }

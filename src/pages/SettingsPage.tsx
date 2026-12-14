@@ -11,7 +11,7 @@ import {
   sendLearningReminderNotification,
 } from '../lib/notifications'
 import { APP_ID, APP_SCOPE, CACHE_PREFIX, STORAGE_PREFIX } from '../lib/storage'
-import { ColorSchemeId, GradeLevel, SUPPORTED_GRADES, ViewportAspectMode } from '../types'
+import { ColorSchemeId, ElaSource, GradeLevel, SUPPORTED_GRADES, ViewportAspectMode } from '../types'
 
 export const SettingsPage: React.FC = () => {
   const {
@@ -103,7 +103,11 @@ export const SettingsPage: React.FC = () => {
   // Courses available for target student
   const targetCourses = useMemo(() => {
     if (!targetStudent) return []
-    return getCoursesForGrade(targetStudent.grade, settings.includeOhioAdjustments ?? true)
+    return getCoursesForGrade(
+      targetStudent.grade,
+      settings.includeOhioAdjustments ?? true,
+      targetStudent.elaSource ?? 'ckla'
+    )
   }, [targetStudent, settings.includeOhioAdjustments])
 
   // Active course for lesson deletion
@@ -1244,6 +1248,62 @@ export const SettingsPage: React.FC = () => {
                         </p>
                       </div>
                     </label>
+
+                    {targetStudent && (targetStudent.grade === 4 || targetStudent.grade === 5) && (
+                      <div className="curriculum-source-selector" style={{ marginTop: '1rem' }}>
+                        <strong>
+                          Grades 4–5 ELA Curriculum Source ({targetStudent.name}, Grade {targetStudent.grade})
+                        </strong>
+                        <p className="muted-sm" style={{ margin: '0.25rem 0 0.6rem' }}>
+                          Choose which English Language Arts curriculum track appears on the Dashboard for this student. Progress is saved separately per track.
+                        </p>
+                        <div className="source-options-grid" role="radiogroup" aria-label="Grades 4-5 ELA Curriculum Source">
+                          {(
+                            [
+                              {
+                                value: 'ckla' as ElaSource,
+                                title: 'Core Knowledge Language Arts (CKLA) — Recommended',
+                                desc: 'Full 8-unit domain curriculum covering literature, informational reading, grammar, morphology, and writing.',
+                              },
+                              {
+                                value: 'khan' as ElaSource,
+                                title: 'Khan Academy Reading & Vocab',
+                                desc: 'Khan Academy 4th/5th grade reading comprehension and vocabulary track.',
+                              },
+                            ] as const
+                          ).map((opt) => {
+                            const currentSource: ElaSource = targetStudent.elaSource ?? 'ckla'
+                            const isSelected = currentSource === opt.value
+                            return (
+                              <label
+                                key={opt.value}
+                                className={`source-option-card ${isSelected ? 'source-option-active' : ''}`}
+                              >
+                                <input
+                                  type="radio"
+                                  name={`ela-source-${targetStudent.id}`}
+                                  value={opt.value}
+                                  checked={isSelected}
+                                  onChange={() => {
+                                    void editStudent(targetStudent.id, { elaSource: opt.value })
+                                    setSelectedCourseId('')
+                                    setStatusMsg(
+                                      opt.value === 'ckla'
+                                        ? `${targetStudent.name}'s Grade ${targetStudent.grade} ELA source switched to Core Knowledge Language Arts (CKLA).`
+                                        : `${targetStudent.name}'s Grade ${targetStudent.grade} ELA source switched to Khan Academy Reading & Vocab.`
+                                    )
+                                  }}
+                                />
+                                <div>
+                                  <strong>{opt.title}</strong>
+                                  <p className="muted-sm">{opt.desc}</p>
+                                </div>
+                              </label>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="settings-panel">
