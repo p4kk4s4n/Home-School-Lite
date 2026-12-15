@@ -171,6 +171,55 @@ export interface Course {
   units: Unit[]
 }
 
+export type Weekday = 'mon' | 'tue' | 'wed' | 'thu' | 'fri'
+
+export type DailyBlockKind =
+  | 'math'
+  | 'ela'
+  | 'science'
+  | 'social'
+  | 'break'
+  | 'reading'
+  | 'catchup'
+
+export interface DailyScheduleBlock {
+  id: string
+  timeLabel: string
+  subjectLabel: string
+  kind: DailyBlockKind
+  providerLabel: string
+  title: string
+  description: string
+  targetSubject?: SubjectId
+  hybridProviderAction?: 'ck12-math' | 'khan-ela' | 'cksci-lab'
+  graded: boolean
+}
+
+export interface PacingWindow {
+  id: string
+  startWeek: number
+  endWeek: number
+  label: string
+  milestone?: string
+  math: string
+  ela: string
+  science: string
+  social: string
+}
+
+export interface WeeklyScheduleTemplate {
+  grade: GradeLevel
+  blocks: Record<Weekday, DailyScheduleBlock[]>
+  pacingWindows: PacingWindow[]
+}
+
+export interface DailyCheckinRecord {
+  completedBlockIds: string[]
+  readingMinutes?: number
+  readingBookTitle?: string
+  updatedAt: string
+}
+
 export interface Student {
   id: string
   name: string
@@ -181,6 +230,8 @@ export interface Student {
   createdAt: string
   updatedAt?: string
   targetEndDate: string
+  schoolYearStartDate?: string
+  dailyCheckins?: Record<string, DailyCheckinRecord>
   streakDays: number
   lastActiveDate?: string
 }

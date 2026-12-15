@@ -2,6 +2,11 @@ import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import {
+  getGradeHybridSchedule,
+  resolveCurrentSchoolWeekAndDay,
+  TOTAL_SCHOOL_WEEKS,
+} from '../data/hybridSchedule'
+import {
   computeCourseProgress,
   computePacing,
   computeStandardsChecklist,
@@ -45,6 +50,12 @@ export const TrackerPage: React.FC = () => {
   }, [standardsList, subjectFilter, statusFilter])
 
   if (!activeStudent || !pacing) return null
+
+  const hybridSchedule = getGradeHybridSchedule(activeStudent.grade)
+  const currentWeekInfo = resolveCurrentSchoolWeekAndDay(
+    activeStudent.schoolYearStartDate,
+    activeStudent.createdAt
+  )
 
   return (
     <div className="page-stack">
@@ -130,6 +141,58 @@ export const TrackerPage: React.FC = () => {
               </Link>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="card" aria-label="36-Week Hybrid Pacing Map">
+        <div className="section-header">
+          <div>
+            <h2>36-Week Hybrid Pacing Map (Grade {activeStudent.grade})</h2>
+            <p className="muted-sm">
+              8 pacing windows aligning Khan Academy, CK-12 Math &amp; Science, and Core Knowledge (CKLA / CKHG / CKSci) across Weeks 1–{TOTAL_SCHOOL_WEEKS}. Currently in <strong>Week {currentWeekInfo.week}</strong>.
+            </p>
+          </div>
+          <span className="badge badge-gold">Active: Week {currentWeekInfo.week}</span>
+        </div>
+        <div className="table-scroll">
+          <table className="pacing-window-table">
+            <thead>
+              <tr>
+                <th>Pacing Window</th>
+                <th>Math (Khan + CK-12)</th>
+                <th>ELA (CKLA + Khan)</th>
+                <th>Science (CK-12 + CKSci)</th>
+                <th>Social Studies (CKHG)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {hybridSchedule.pacingWindows.map((pw) => {
+                const isActive =
+                  currentWeekInfo.week >= pw.startWeek && currentWeekInfo.week <= pw.endWeek
+                return (
+                  <tr key={pw.id} className={isActive ? 'pacing-window-active' : ''}>
+                    <td>
+                      <strong>{pw.label}</strong>
+                      {isActive && (
+                        <div>
+                          <span className="badge badge-primary">Current Window</span>
+                        </div>
+                      )}
+                      {pw.milestone && (
+                        <div style={{ marginTop: '0.25rem' }}>
+                          <span className="badge badge-gold">{pw.milestone}</span>
+                        </div>
+                      )}
+                    </td>
+                    <td>{pw.math}</td>
+                    <td>{pw.ela}</td>
+                    <td>{pw.science}</td>
+                    <td>{pw.social}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
         </div>
       </section>
 

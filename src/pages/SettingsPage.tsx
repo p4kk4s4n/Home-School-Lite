@@ -943,6 +943,22 @@ export const SettingsPage: React.FC = () => {
                         />
                       </label>
                       <label className="field-label" style={{ marginTop: '0.75rem' }}>
+                        School Year Start Date (Week 1 Monday)
+                        <input
+                          type="date"
+                          className="input"
+                          value={
+                            activeStudent.schoolYearStartDate ??
+                            activeStudent.createdAt.slice(0, 10)
+                          }
+                          onChange={(e) =>
+                            void editStudent(activeStudent.id, {
+                              schoolYearStartDate: e.target.value,
+                            })
+                          }
+                        />
+                      </label>
+                      <label className="field-label" style={{ marginTop: '0.75rem' }}>
                         Target School Year Completion Date
                         <input
                           type="date"

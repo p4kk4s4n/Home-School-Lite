@@ -7,6 +7,15 @@ import {
   getCoursesForGrade,
   getLessonAssignment,
 } from '../lib/curriculum'
+import {
+  getCheckinKey,
+  getGradeHybridSchedule,
+  getHybridExternalUrl,
+  getPacingWindowForWeek,
+  resolveCurrentSchoolWeekAndDay,
+  TOTAL_SCHOOL_WEEKS,
+  WEEKDAYS,
+} from '../data/hybridSchedule'
 import { lintQuestionItem } from '../lib/plainLanguage'
 import { getLessonRemediation, getRemediationTier } from '../lib/remediation'
 import { MATH_GENERATORS } from '../lib/mathGenerators'
@@ -1686,5 +1695,54 @@ describe('Quiz Review Snapshot, Lesson Scope Checklist & Multi-Device Family Syn
     )
     expect(fallbackSearch).toMatch(/^https:\/\/www\.khanacademy\.org\/search\?page_search_query=/)
     expect(decodeURIComponent(fallbackSearch)).toContain('Representing Ratios with Models')
+  })
+
+  it('validates Grade 4-8 Hybrid Daily Cadence, 36-Week Pacing Windows, URLs, and check-ins', async () => {
+    for (const grade of SUPPORTED_GRADES) {
+      const sched = getGradeHybridSchedule(grade)
+      for (const wd of WEEKDAYS) {
+        expect(sched.blocks[wd.id]).toHaveLength(6)
+      }
+      expect(sched.pacingWindows).toHaveLength(8)
+      expect(sched.pacingWindows[0].startWeek).toBe(1)
+      expect(sched.pacingWindows[sched.pacingWindows.length - 1].endWeek).toBe(TOTAL_SCHOOL_WEEKS)
+      expect(getPacingWindowForWeek(grade, 9).milestone).toContain('Q1 Review')
+      expect(getPacingWindowForWeek(grade, 18).milestone).toContain('Midterm Check')
+      expect(getPacingWindowForWeek(grade, 27).milestone).toContain('Q3 Review')
+      expect(getPacingWindowForWeek(grade, 36).milestone).toContain('Year-End Wrap')
+
+      for (const actionKind of ['ck12-math', 'khan-ela', 'cksci-lab'] as const) {
+        const url = getHybridExternalUrl(grade, actionKind)
+        const check = validateCurriculumUrl(url)
+        expect(check.valid, `${grade} ${actionKind} URL failed: ${check.reason}`).toBe(true)
+      }
+    }
+
+    // Calendar week/day resolution from schoolYearStartDate
+    const mondayWeek3 = new Date('2026-09-14T10:00:00')
+    const resolved = resolveCurrentSchoolWeekAndDay('2026-08-31', undefined, mondayWeek3)
+    expect(resolved.week).toBe(3)
+    expect(resolved.day).toBe('mon')
+    expect(resolved.isWeekend).toBe(false)
+
+    // Daily check-ins and reading log persist on Student without altering course GPA
+    const s = await createStudent({ name: 'Pacing Tester', avatar: '📚', grade: 5 })
+    const key = getCheckinKey(3, 'wed')
+    const updated = await updateStudent(s.id, {
+      schoolYearStartDate: '2026-08-31',
+      dailyCheckins: {
+        [key]: {
+          completedBlockIds: ['g5-wed-brk1', 'g5-wed-afternoon'],
+          readingMinutes: 30,
+          readingBookTitle: 'The Phantom Tollbooth',
+          updatedAt: new Date().toISOString(),
+        },
+      },
+    })
+    expect(updated.schoolYearStartDate).toBe('2026-08-31')
+    expect(updated.dailyCheckins?.[key]?.readingMinutes).toBe(30)
+    expect(updated.dailyCheckins?.[key]?.readingBookTitle).toBe('The Phantom Tollbooth')
+    const gpa = computeGpaReport(getCoursesForGrade(5, true, 'ckla'), [], DEFAULT_SETTINGS)
+    expect(gpa.weightedGpa).toBeNull()
   })
 })

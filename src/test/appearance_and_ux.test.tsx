@@ -10,6 +10,7 @@ import { DashboardPage } from '../pages/DashboardPage'
 import { CoursePage } from '../pages/CoursePage'
 import { LessonPage } from '../pages/LessonPage'
 import { SettingsPage } from '../pages/SettingsPage'
+import { TrackerPage } from '../pages/TrackerPage'
 import {
   isNotificationSupported,
   getNotificationPermission,
@@ -52,6 +53,9 @@ const mockEditStudent = vi.fn().mockImplementation((_id, patch) => {
   return Promise.resolve()
 })
 
+const mockToggleDailyScheduleBlock = vi.fn().mockResolvedValue(undefined)
+const mockSaveDailyReadingLog = vi.fn().mockResolvedValue(undefined)
+
 let mockActiveStudent: Student = mockStudent
 const mockCourse = getCourseById('g6-math', true)!
 
@@ -68,9 +72,11 @@ vi.mock('../context/AppContext', () => ({
     isQuizInProgress: false,
     setIsQuizInProgress: vi.fn(),
     editStudent: mockEditStudent,
+    toggleDailyScheduleBlock: mockToggleDailyScheduleBlock,
+    saveDailyReadingLog: mockSaveDailyReadingLog,
     updateAppSettings: mockUpdateAppSettings,
     submitAttempt: vi.fn(),
-    updateStatus: { updateAvailable: false, currentVersion: '1.14.0' },
+    updateStatus: { updateAvailable: false, currentVersion: '1.15.0' },
     applyUpdateNow: vi.fn(),
   }),
 }))
@@ -379,5 +385,43 @@ describe('Color Schemes, Aspect-Ratio Sizing & UX Streamlining Suite', () => {
       </MemoryRouter>
     )
     expect(screen.queryByRole('radiogroup', { name: /Grades 4-5 ELA Curriculum Source/i })).toBeNull()
+  })
+
+  it('renders Dashboard Today’s Hybrid Daily Plan, Weekly Grid toggle, Reading Log & Tracker 36-Week Map', () => {
+    mockActiveStudent = { ...mockStudent, grade: 4, schoolYearStartDate: '2026-09-07' }
+    render(
+      <MemoryRouter>
+        <DashboardPage />
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('heading', { name: /Today’s Hybrid Daily Plan/i })).toBeInTheDocument()
+
+    // Switch to Wednesday -> reveals CK-12 Math & Khan Reading hybrid links + Independent Reading log
+    const wedTab = screen.getByRole('tab', { name: 'Wednesday' })
+    fireEvent.click(wedTab)
+    expect(screen.getByRole('link', { name: /CK-12 Math/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Khan Reading/i })).toBeInTheDocument()
+
+    // Save Independent Reading Log
+    fireEvent.change(screen.getByLabelText(/Independent reading book title/i), {
+      target: { value: 'Island of the Blue Dolphins' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /Save Reading Log/i }))
+    expect(mockSaveDailyReadingLog).toHaveBeenCalled()
+
+    // Toggle Full Mon-Fri Weekly Grid
+    fireEvent.click(screen.getByRole('button', { name: /View Full Week Grid/i }))
+    expect(screen.getByRole('heading', { name: /Grade 4 Full Mon–Fri Weekly Grid/i })).toBeInTheDocument()
+
+    cleanup()
+
+    // TrackerPage renders 36-Week Hybrid Pacing Map
+    render(
+      <MemoryRouter>
+        <TrackerPage />
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('heading', { name: /36-Week Hybrid Pacing Map \(Grade 4\)/i })).toBeInTheDocument()
+    expect(screen.getByText(/W18-F: Midterm Check/i)).toBeInTheDocument()
   })
 })

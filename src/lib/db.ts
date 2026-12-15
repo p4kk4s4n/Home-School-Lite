@@ -266,7 +266,17 @@ export async function createStudent(input: {
 export async function updateStudent(
   studentId: string,
   patch: Partial<
-    Pick<Student, 'name' | 'avatar' | 'grade' | 'elaSource' | 'studentPin' | 'targetEndDate'>
+    Pick<
+      Student,
+      | 'name'
+      | 'avatar'
+      | 'grade'
+      | 'elaSource'
+      | 'studentPin'
+      | 'targetEndDate'
+      | 'schoolYearStartDate'
+      | 'dailyCheckins'
+    >
   >
 ): Promise<Student> {
   const db = await getDb()

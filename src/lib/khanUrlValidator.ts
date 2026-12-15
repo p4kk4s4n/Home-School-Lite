@@ -466,6 +466,12 @@ export const VERIFIED_CK12_URLS: ReadonlySet<string> = new Set([
   'https://flexbooks.ck12.org/cbook/ck-12-middle-school-life-science-2.0/',
   'https://flexbooks.ck12.org/cbook/ck-12-middle-school-life-science-2.0/section/3.1/',
   'https://flexbooks.ck12.org/cbook/ck-12-middle-school-life-science-2.0/section/3.14/',
+  // Grades 4–8 CK-12 Math FlexBook / FlexLet resources
+  'https://flexbooks.ck12.org/cbook/ck-12-fourth-grade-math-resource-flexlet/',
+  'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-math-resource-flexlet/',
+  'https://www.ck12.org/book/ck-12-middle-school-math-grade-6/',
+  'https://www.ck12.org/book/ck-12-middle-school-math-grade-7/',
+  'https://flexbooks.ck12.org/cbook/ck-12-interactive-middle-school-math-8-for-ccss/',
 ])
 
 /**
@@ -536,6 +542,10 @@ export const VERIFIED_CORE_KNOWLEDGE_URLS: ReadonlySet<string> = new Set([
   // CKHG Grade 7
   'https://www.coreknowledge.org/product/a-history-of-the-united-states-volume-1-precolonial-to-the-1800s-ckhg-student-reader/',
   'https://www.coreknowledge.org/wp-content/uploads/2021/04/CKHG-G7_The-US-History-Volume-1-SR.pdf',
+  // CKSci (Core Knowledge Science K–5 & Middle School hubs)
+  'https://www.coreknowledge.org/cksci-k-5/',
+  'https://www.coreknowledge.org/science/',
+  'https://www.coreknowledge.org/download-free-curriculum/',
 ])
 
 export const ALLOWED_EXTERNAL_HOSTS: ReadonlySet<string> = new Set([

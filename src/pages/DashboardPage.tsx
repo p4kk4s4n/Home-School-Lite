@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import { DailyHybridSchedule } from '../components/DailyHybridSchedule'
 import { useApp } from '../context/AppContext'
 import { computeGpaReport } from '../lib/grading'
 import { computeCourseProgress, computePacing } from '../lib/progress'
@@ -116,6 +117,8 @@ export const DashboardPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <DailyHybridSchedule progressSummaries={progressSummaries} />
 
       <section className="section-block">
         <div className="section-header">

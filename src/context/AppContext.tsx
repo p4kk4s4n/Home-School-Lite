@@ -32,7 +32,7 @@ import {
   getCurrentBuildInfo,
   UpdateCheckResult,
 } from '../lib/update'
-import { AppSettings, AttemptRecord, Course, GradeLevel, Student } from '../types'
+import { AppSettings, AttemptRecord, Course, DailyCheckinRecord, GradeLevel, Student, Weekday } from '../types'
 
 interface AppContextValue {
   loading: boolean
@@ -57,8 +57,25 @@ interface AppContextValue {
   editStudent: (
     studentId: string,
     patch: Partial<
-      Pick<Student, 'name' | 'avatar' | 'grade' | 'elaSource' | 'studentPin' | 'targetEndDate'>
+      Pick<
+        Student,
+        | 'name'
+        | 'avatar'
+        | 'grade'
+        | 'elaSource'
+        | 'studentPin'
+        | 'targetEndDate'
+        | 'schoolYearStartDate'
+        | 'dailyCheckins'
+      >
     >
+  ) => Promise<void>
+  toggleDailyScheduleBlock: (week: number, day: Weekday, blockId: string) => Promise<void>
+  saveDailyReadingLog: (
+    week: number,
+    day: Weekday,
+    readingMinutes: number,
+    readingBookTitle: string
   ) => Promise<void>
   removeStudent: (studentId: string) => Promise<void>
   deleteAttempt: (attemptId: string) => Promise<void>
@@ -308,7 +325,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     async (
       studentId: string,
       patch: Partial<
-        Pick<Student, 'name' | 'avatar' | 'grade' | 'elaSource' | 'studentPin' | 'targetEndDate'>
+        Pick<
+          Student,
+          | 'name'
+          | 'avatar'
+          | 'grade'
+          | 'elaSource'
+          | 'studentPin'
+          | 'targetEndDate'
+          | 'schoolYearStartDate'
+          | 'dailyCheckins'
+        >
       >
     ) => {
       await updateStudent(studentId, patch)
@@ -318,6 +345,63 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     },
     [refreshStateFromDb, settings.familySync?.enabled, triggerFamilySync]
+  )
+
+  const toggleDailyScheduleBlock = useCallback(
+    async (week: number, day: Weekday, blockId: string) => {
+      if (!activeStudent) return
+      const key = `W${week}-${day}`
+      const existingCheckins = activeStudent.dailyCheckins ?? {}
+      const currentRecord: DailyCheckinRecord = existingCheckins[key] ?? {
+        completedBlockIds: [],
+        updatedAt: new Date().toISOString(),
+      }
+      const hasBlock = currentRecord.completedBlockIds.includes(blockId)
+      const nextCompleted = hasBlock
+        ? currentRecord.completedBlockIds.filter((id) => id !== blockId)
+        : [...currentRecord.completedBlockIds, blockId]
+      const nextCheckins: Record<string, DailyCheckinRecord> = {
+        ...existingCheckins,
+        [key]: {
+          ...currentRecord,
+          completedBlockIds: nextCompleted,
+          updatedAt: new Date().toISOString(),
+        },
+      }
+      await updateStudent(activeStudent.id, { dailyCheckins: nextCheckins })
+      await refreshStateFromDb()
+      if (settings.familySync?.enabled) {
+        void triggerFamilySync()
+      }
+    },
+    [activeStudent, refreshStateFromDb, settings.familySync?.enabled, triggerFamilySync]
+  )
+
+  const saveDailyReadingLog = useCallback(
+    async (week: number, day: Weekday, readingMinutes: number, readingBookTitle: string) => {
+      if (!activeStudent) return
+      const key = `W${week}-${day}`
+      const existingCheckins = activeStudent.dailyCheckins ?? {}
+      const currentRecord: DailyCheckinRecord = existingCheckins[key] ?? {
+        completedBlockIds: [],
+        updatedAt: new Date().toISOString(),
+      }
+      const nextCheckins: Record<string, DailyCheckinRecord> = {
+        ...existingCheckins,
+        [key]: {
+          ...currentRecord,
+          readingMinutes: Math.max(0, Math.round(readingMinutes)),
+          readingBookTitle: readingBookTitle.trim(),
+          updatedAt: new Date().toISOString(),
+        },
+      }
+      await updateStudent(activeStudent.id, { dailyCheckins: nextCheckins })
+      await refreshStateFromDb()
+      if (settings.familySync?.enabled) {
+        void triggerFamilySync()
+      }
+    },
+    [activeStudent, refreshStateFromDb, settings.familySync?.enabled, triggerFamilySync]
   )
 
   const removeStudent = useCallback(
@@ -541,6 +625,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       selectStudent,
       addStudent,
       editStudent,
+      toggleDailyScheduleBlock,
+      saveDailyReadingLog,
       removeStudent,
       deleteAttempt: deleteAttemptItem,
       deleteLessonAttempts: deleteLessonAttemptsForStudent,
@@ -574,6 +660,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       selectStudent,
       addStudent,
       editStudent,
+      toggleDailyScheduleBlock,
+      saveDailyReadingLog,
       removeStudent,
       deleteAttemptItem,
       deleteLessonAttemptsForStudent,
