@@ -63,8 +63,8 @@ describe('CoursePage - Course Map for All Grades and Subjects', () => {
     window.localStorage.clear()
   })
 
-  it('renders all 22 courses across Grades 4-8 with 0 storage isolation violations or error boundary triggers', () => {
-    expect(ALL_COURSES.length).toBe(22)
+  it('renders all 25 courses across Grades 4-8 with 0 storage isolation violations or error boundary triggers', () => {
+    expect(ALL_COURSES.length).toBe(25)
 
     for (const course of ALL_COURSES) {
       const { unmount } = render(

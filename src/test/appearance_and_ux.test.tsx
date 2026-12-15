@@ -365,26 +365,40 @@ describe('Color Schemes, Aspect-Ratio Sizing & UX Streamlining Suite', () => {
 
     cleanup()
 
-    // 3. SettingsPage shows Grades 4-5 ELA toggle for Grade 4 student and hides it for Grade 6
+    // 3. SettingsPage shows consolidated 4 category sub-tabs and universal Grades 4-8 ELA toggle
     mockActiveStudent = { ...mockStudent, grade: 4, elaSource: 'ckla' }
     render(
       <MemoryRouter>
         <SettingsPage />
       </MemoryRouter>
     )
-    expect(screen.getByRole('radiogroup', { name: /Grades 4-5 ELA Curriculum Source/i })).toBeInTheDocument()
+    expect(screen.getByRole('tablist', { name: /Settings categories/i })).toBeInTheDocument()
+    expect(screen.getByRole('radiogroup', { name: /Grades 4-8 ELA Curriculum Source/i })).toBeInTheDocument()
     const khanRadio = screen.getByRole('radio', { name: /Khan Academy Reading & Vocab/i })
     fireEvent.click(khanRadio)
     expect(mockEditStudent).toHaveBeenCalledWith(mockActiveStudent.id, { elaSource: 'khan' })
 
+    // Verify all 4 consolidated Settings sub-tabs keep every existing section accessible
+    fireEvent.click(screen.getByRole('tab', { name: /Display & Reminders/i }))
+    expect(screen.getByText(/Appearance, Color Schemes & Display Sizing/i)).toBeInTheDocument()
+    expect(screen.getByText(/Daily Learning Reminders & Push Notifications/i)).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('tab', { name: /Grading & Reset/i }))
+    expect(screen.getByText(/Mastery Threshold & GPA Grading Policy/i)).toBeInTheDocument()
+    expect(screen.getByText(/Reset Student Progress & Delete Lesson Completions/i)).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('tab', { name: /Sync, Backup & Updates/i }))
+    expect(screen.getByText(/In-App Auto-Update & Version Reload Settings/i)).toBeInTheDocument()
+    expect(screen.getByText(/Backup & Restore Student Data/i)).toBeInTheDocument()
+
     cleanup()
-    mockActiveStudent = { ...mockStudent, grade: 6 }
+    mockActiveStudent = { ...mockStudent, grade: 6, elaSource: 'ckla' }
     render(
       <MemoryRouter>
         <SettingsPage />
       </MemoryRouter>
     )
-    expect(screen.queryByRole('radiogroup', { name: /Grades 4-5 ELA Curriculum Source/i })).toBeNull()
+    expect(screen.getByRole('radiogroup', { name: /Grades 4-8 ELA Curriculum Source/i })).toBeInTheDocument()
   })
 
   it('renders Dashboard Today’s Hybrid Daily Plan, Weekly Grid toggle, Reading Log & Tracker 36-Week Map', () => {

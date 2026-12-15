@@ -287,11 +287,9 @@ export const DailyHybridSchedule: React.FC<Props> = ({ progressSummaries }) => {
                 )}
                 {block.hybridProviderAction === 'khan-ela' && (
                   <>
-                    {(grade === 4 || grade === 5) && (
-                      <Link to={`/course/g${grade}-ela`} className="btn btn-secondary btn-sm">
-                        Khan ELA In-App
-                      </Link>
-                    )}
+                    <Link to={`/course/g${grade}-ela`} className="btn btn-secondary btn-sm">
+                      Khan ELA In-App
+                    </Link>
                     <a
                       href={getHybridExternalUrl(grade, 'khan-ela')}
                       target="_blank"

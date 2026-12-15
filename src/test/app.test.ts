@@ -92,8 +92,8 @@ import {
 describe('Content Catalog, Plain-Language Standard, Ohio Opt-Out & Remediation', () => {
   it('validates public/content/index.json and all 22 courses across Grades 4, 5, 6, 7 & 8', () => {
     expect(contentIndex.appId).toBe(APP_ID)
-    expect(contentIndex.courses).toHaveLength(22)
-    expect(ALL_COURSES).toHaveLength(22)
+    expect(contentIndex.courses).toHaveLength(25)
+    expect(ALL_COURSES).toHaveLength(25)
 
     for (const grade of SUPPORTED_GRADES) {
       expect(getCoursesForGrade(grade).map((c) => c.subject).sort()).toEqual([
@@ -530,7 +530,7 @@ describe('Sequential Unlock Progress, Student Grade Switching & Backup Round-Tri
     for (const targetGrade of [5, 6, 7, 8] as const) {
       const switched = await updateStudent(student.id, { grade: targetGrade })
       expect(switched.grade).toBe(targetGrade)
-      const expectedElaId = targetGrade === 5 ? 'g5-ela-ckla' : `g${targetGrade}-ela`
+      const expectedElaId = `g${targetGrade}-ela-ckla`
       expect(getCoursesForGrade(switched.grade).map((c) => c.id).sort()).toEqual([
         expectedElaId,
         `g${targetGrade}-math`,
@@ -1744,5 +1744,17 @@ describe('Quiz Review Snapshot, Lesson Scope Checklist & Multi-Device Family Syn
     expect(updated.dailyCheckins?.[key]?.readingBookTitle).toBe('The Phantom Tollbooth')
     const gpa = computeGpaReport(getCoursesForGrade(5, true, 'ckla'), [], DEFAULT_SETTINGS)
     expect(gpa.weightedGpa).toBeNull()
+
+    // Phase B: Universal Grades 4-8 CKLA courses + Grade 7-8 CKHG Social Studies providers
+    for (const grade of SUPPORTED_GRADES) {
+      const cklaCourses = getCoursesForGrade(grade, true, 'ckla')
+      const khanCourses = getCoursesForGrade(grade, true, 'khan')
+      expect(cklaCourses.find((c) => c.subject === 'ela')?.id).toBe(`g${grade}-ela-ckla`)
+      expect(khanCourses.find((c) => c.subject === 'ela')?.id).toBe(`g${grade}-ela`)
+      expect(cklaCourses.find((c) => c.subject === 'ela')?.curriculumProvider).toBe('ckla')
+      expect(khanCourses.find((c) => c.subject === 'ela')?.curriculumProvider).toBe('khan')
+    }
+    expect(getCourseById('g7-social')?.curriculumProvider).toBe('ckhg')
+    expect(getCourseById('g8-social')?.curriculumProvider).toBe('ckhg')
   })
 })

@@ -2737,6 +2737,55 @@ input[type="range"] {
   outline-offset: -2px;
 }
 
+/* Consolidated Settings Page Navigation & Summary Strip (v1.15.1) */
+.settings-summary-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  color: var(--text);
+}
+
+.settings-summary-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.settings-category-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.settings-category-tab {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.95rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.settings-category-tab:hover {
+  border-color: var(--primary);
+}
+
+.settings-category-tab.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
 @media (max-width: 780px) {
   .daily-block-row {
     grid-template-columns: 1fr;

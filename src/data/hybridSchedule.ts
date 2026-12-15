@@ -725,7 +725,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Proportional relationships, unit rates & scale drawings',
         ela: 'Hello, Universe (character & theme) + W: Khan Reading',
         science: 'Cell division, mitosis & meiosis (T/Th: CK-12/Khan; F: Lab)',
-        social: 'Indigenous Peoples & Early Exploration (M/W)',
+        social: 'America Becomes a World Power (M/W)',
       },
       {
         id: 'g7-pw-2',
@@ -736,7 +736,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Operations with rational numbers (positive/negative)',
         ela: 'The Call of the Wild (literary analysis essay)',
         science: 'Genetics, DNA & heredity (T/Th: CK-12/Khan; F: Lab)',
-        social: 'The Thirteen Colonies & Colonial Life (M/W)',
+        social: 'World War I (M/W)',
       },
       {
         id: 'g7-pw-3',
@@ -746,7 +746,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Percentages, markups, discounts & simple interest',
         ela: 'The Tempest (Shakespeare drama & rhetoric)',
         science: 'Natural selection, adaptation & biodiversity (T/Th; F: Lab)',
-        social: 'Road to Independence & American Revolution (M/W)',
+        social: 'The Russian Revolution (M/W)',
       },
       {
         id: 'g7-pw-4',
@@ -757,7 +757,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Linear expressions, factoring & expanding',
         ela: 'Strange Case of Dr. Jekyll and Mr. Hyde',
         science: 'Ecosystems, population dynamics & symbiosis (T/Th; F: Lab)',
-        social: 'Creating the U.S. Constitution & Bill of Rights (M/W)',
+        social: 'America from the Twenties to the New Deal (M/W)',
       },
       {
         id: 'g7-pw-5',
@@ -767,7 +767,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Two-step equations & multi-step inequalities',
         ela: 'The Time Machine (science fiction & argument)',
         science: 'Atoms, periodic table & chemical bonding (T/Th; F: Lab)',
-        social: 'Early Republic, Louisiana Purchase & War of 1812 (M/W)',
+        social: 'World War II: Origins & European Theater (M/W)',
       },
       {
         id: 'g7-pw-6',
@@ -778,7 +778,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Geometry: angle relationships, triangles & circles',
         ela: "Anne Frank's Tales from the Secret Annex",
         science: 'Chemical reactions & conservation of mass (T/Th; F: Lab)',
-        social: 'Westward Expansion, Industry & Reform Movements (M/W)',
+        social: 'World War II: Pacific Theater & Aftermath (M/W)',
       },
       {
         id: 'g7-pw-7',
@@ -788,7 +788,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Surface area & volume of prisms, pyramids & cross-sections',
         ela: 'Realms of Gold, Vol. 2 (poetry & essays)',
         science: "Forces, Newton's laws & motion graphs (T/Th; F: Lab)",
-        social: 'Sectionalism, Civil War & Reconstruction (M/W)',
+        social: 'Geography of the United States (M/W)',
       },
       {
         id: 'g7-pw-8',
@@ -836,7 +836,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Real numbers, integer exponents & scientific notation',
         ela: 'Us, in Progress (short fiction) + W: Khan Reading',
         science: 'Motion, forces & free-body interactions (T/Th; F: Lab)',
-        social: 'American Revolution & Declaration Ideals (M/W)',
+        social: 'The Decline of European Colonialism & Cold War Origins (M/W)',
       },
       {
         id: 'g8-pw-2',
@@ -847,7 +847,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Multi-step linear equations & variables on both sides',
         ela: 'Frankenstein (Mary Shelley — literary analysis)',
         science: 'Momentum, impulse & collision dynamics (T/Th; F: Lab)',
-        social: 'U.S. Constitution, Separation of Powers & Bill of Rights (M/W)',
+        social: 'The Cold War: Global Conflicts (M/W)',
       },
       {
         id: 'g8-pw-3',
@@ -857,7 +857,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Slope, linear functions & graphing in slope-intercept form',
         ela: 'Narrative of the Life of Frederick Douglass (rhetoric)',
         science: 'Kinematics: speed, velocity & acceleration (T/Th; F: Lab)',
-        social: 'Federalist Era, Louisiana Purchase & War of 1812 (M/W)',
+        social: 'The Civil Rights Movement (M/W)',
       },
       {
         id: 'g8-pw-4',
@@ -868,7 +868,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Systems of linear equations (graphing, substitution, elimination)',
         ela: 'The Genius of the Harlem Renaissance',
         science: "Newton's laws & non-contact fields (T/Th; F: Lab)",
-        social: 'Sectionalism, Abolition & the Coming Civil War (M/W)',
+        social: 'The Vietnam War & the 1960s–1970s (M/W)',
       },
       {
         id: 'g8-pw-5',
@@ -878,7 +878,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Functions vs. relations, nonlinear models & quadratics intro',
         ela: 'A More Perfect Union (founding documents & argument)',
         science: 'Work, power, simple machines & mechanical energy (T/Th; F: Lab)',
-        social: 'The Civil War & Turning Points (M/W)',
+        social: 'The End of the Cold War & Contemporary America (M/W)',
       },
       {
         id: 'g8-pw-6',
@@ -889,7 +889,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Geometry: transformations, congruence & similarity',
         ela: 'Twelfth Night (Shakespeare comedy & analysis)',
         science: 'Waves, sound, light & electromagnetic spectrum (T/Th; F: Lab)',
-        social: 'Reconstruction & Amendments 13–15 (M/W)',
+        social: 'U.S. Civics: The Constitution & Three Branches (M/W)',
       },
       {
         id: 'g8-pw-7',
@@ -899,7 +899,7 @@ export const GRADE_HYBRID_SCHEDULES: Record<GradeLevel, WeeklyScheduleTemplate> 
         math: 'Pythagorean theorem, distance formula & 3D volume',
         ela: 'Realms of Gold, Vol. 3 (classic poetry & prose)',
         science: "Electricity, Ohm's law & magnetism (T/Th; F: Lab)",
-        social: 'Industrialization, Reform & Modern Constitutional Civics (M/W)',
+        social: 'U.S. Civics: Bill of Rights & Landmark Supreme Court Cases (M/W)',
       },
       {
         id: 'g8-pw-8',

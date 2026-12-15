@@ -313,6 +313,7 @@ export const G7_ELA_COURSE: Course = {
   credits: 1.0,
   color: '#8b5cf6',
   icon: '📖',
+  curriculumProvider: 'khan',
   externalCourseLinks: [
     {
       label: 'Khan: 7th grade reading, grammar, and vocab',

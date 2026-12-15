@@ -546,6 +546,21 @@ export const VERIFIED_CORE_KNOWLEDGE_URLS: ReadonlySet<string> = new Set([
   'https://www.coreknowledge.org/cksci-k-5/',
   'https://www.coreknowledge.org/science/',
   'https://www.coreknowledge.org/download-free-curriculum/',
+  // CKLA Grades 6–8 & Middle School Language Arts
+  'https://www.coreknowledge.org/new-core-knowledge-language-arts-grade-6-units/',
+  'https://www.coreknowledge.org/product/ckla-grade-6-complete-grade-level-set/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-1-flying-lessons-other-stories/',
+  'https://www.coreknowledge.org/free-resource/ckla-unit-5-the-tragedy-of-julius-caesar/',
+  'https://www.coreknowledge.org/product/online-course-grade-7-language-arts/',
+  'https://www.coreknowledge.org/wp-content/uploads/2016/11/LIFES-LESSONS-SURVIVAL-OF-THE-FITTEST.pdf',
+  'https://www.coreknowledge.org/product/online-course-grade-8-language-arts/',
+  'https://www.coreknowledge.org/free-resource/frankenstein/',
+  'https://www.coreknowledge.org/curriculum/',
+  // CKHG Grades 7–8 Modern History, World History & Civics
+  'https://www.coreknowledge.org/product/a-history-of-the-united-states-volume-2-modern-times-late-1800s-to-the-2000s-ckhg-student-reader/',
+  'https://www.coreknowledge.org/product/a-history-of-the-united-states-ckhg-teacher-guide/',
+  'https://www.coreknowledge.org/free-resource/ckhg-a-history-of-the-united-states/',
+  'https://www.coreknowledge.org/free-resource/world-history/',
 ])
 
 export const ALLOWED_EXTERNAL_HOSTS: ReadonlySet<string> = new Set([

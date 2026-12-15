@@ -165,13 +165,10 @@ export function getCoursesForGrade(
   elaSource: ElaSource = 'ckla'
 ): Course[] {
   const gradeCourses = ALL_COURSES.filter((c) => c.grade === grade)
-  const selected =
-    grade === 4 || grade === 5
-      ? gradeCourses.filter((c) => {
-          if (c.subject !== 'ela') return true
-          return elaSource === 'ckla' ? c.id === `g${grade}-ela-ckla` : c.id === `g${grade}-ela`
-        })
-      : gradeCourses
+  const selected = gradeCourses.filter((c) => {
+    if (c.subject !== 'ela') return true
+    return elaSource === 'ckla' ? c.id === `g${grade}-ela-ckla` : c.id === `g${grade}-ela`
+  })
   return selected.map((c) => filterCourseForOhio(c, includeOhioAdjustments))
 }
 

@@ -39,6 +39,9 @@ export const SettingsPage: React.FC = () => {
 
   // Top navigation tabs: Settings & Controls vs. Daily Learning Guide
   const [activeTab, setActiveTab] = useState<'settings' | 'instructions'>('settings')
+  const [settingsCategory, setSettingsCategory] = useState<
+    'student' | 'display' | 'grading' | 'sync'
+  >('student')
 
   // Progress reset & attempt deletion state
   const [selectedStudentId, setSelectedStudentId] = useState<string>(() => activeStudent?.id ?? '')
@@ -490,6 +493,47 @@ export const SettingsPage: React.FC = () => {
         /* SETTINGS & PARENTAL CONTROLS TAB                                          */
         /* ========================================================================= */
         <>
+          <div className="settings-summary-strip" aria-label="Settings quick summary">
+            <div>
+              <strong>{activeStudent?.avatar ?? '🎓'} {activeStudent?.name ?? 'Student'}</strong>
+              <span className="muted-sm"> • Grade {activeStudent?.grade ?? 4}</span>
+            </div>
+            <div className="settings-summary-badges">
+              <span className="badge badge-glass">
+                ELA: {(activeStudent?.elaSource ?? 'ckla') === 'ckla' ? 'Core Knowledge (CKLA)' : 'Khan Academy'}
+              </span>
+              <span className="badge badge-glass">Mastery: {settings.masteryThreshold}%</span>
+              <span className="badge badge-glass">
+                Theme: {COLOR_SCHEMES.find((c) => c.id === (settings.colorScheme || 'daylight'))?.name ?? 'Academy Daylight'}
+              </span>
+              <span className="badge badge-glass">v{updateStatus?.currentVersion ?? '1.15.1'}</span>
+            </div>
+          </div>
+
+          <div className="settings-category-tabs" role="tablist" aria-label="Settings categories">
+            {(
+              [
+                { id: 'student', label: '👤 Student & Curriculum' },
+                { id: 'display', label: '🎨 Display & Reminders' },
+                { id: 'grading', label: '🎯 Grading & Reset' },
+                { id: 'sync', label: '☁️ Sync, Backup & Updates' },
+              ] as const
+            ).map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={settingsCategory === cat.id}
+                className={`settings-category-tab ${settingsCategory === cat.id ? 'active' : ''}`}
+                onClick={() => setSettingsCategory(cat.id)}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          {settingsCategory === 'display' && (
+            <>
           {/* PIN-FREE SECTION A: APPEARANCE, COLOR SCHEMES & DISPLAY SIZING */}
           <section className="card">
             <div className="section-header">
@@ -736,7 +780,11 @@ export const SettingsPage: React.FC = () => {
               </div>
             </div>
           </section>
+            </>
+          )}
 
+          {settingsCategory === 'sync' && (
+            <>
           {/* SECTION 1: IN-APP DEPLOYMENT VERSION & AUTO-UPDATE SETTINGS (Always accessible) */}
           <section className="card">
             <div className="section-header">
@@ -860,7 +908,11 @@ export const SettingsPage: React.FC = () => {
               </div>
             </div>
           </section>
+            </>
+          )}
 
+          {(settingsCategory === 'student' || settingsCategory === 'grading') && (
+            <>
           {/* SECTION 2: PARENT PIN GATE FOR CURRICULUM & PROGRESS CONTROLS */}
           {!isParentUnlocked ? (
             <section className="card pin-gate-card">
@@ -884,7 +936,7 @@ export const SettingsPage: React.FC = () => {
               </form>
               {pinError && <p className="text-danger">{pinError}</p>}
             </section>
-          ) : (
+          ) : settingsCategory === 'student' ? (
             <>
               {/* GRADE LEVEL & STUDENT PROFILE */}
               <section className="card">
@@ -994,6 +1046,101 @@ export const SettingsPage: React.FC = () => {
                 )}
               </section>
 
+              {/* CURRICULUM SOURCES: OHIO ALIGNMENT & GRADES 4-8 ELA TOGGLE */}
+              <section className="card">
+                <div className="section-header">
+                  <div>
+                    <span className="course-subject-tag">CURRICULUM SOURCES (GRADES 4–8)</span>
+                    <h2>Curriculum Alignment &amp; ELA Track Selection</h2>
+                    <p className="muted-sm">
+                      Configure Ohio state extensions and switch between Core Knowledge Language Arts (CKLA) and Khan Academy ELA per student.
+                    </p>
+                  </div>
+                </div>
+
+                <label className="toggle-row" style={{ marginTop: '0.5rem' }}>
+                  <input
+                    type="checkbox"
+                    checked={settings.includeOhioAdjustments ?? true}
+                    onChange={(e) => {
+                      const nextVal = e.target.checked
+                      void updateAppSettings({
+                        includeOhioAdjustments: nextVal,
+                      })
+                      setStatusMsg(
+                        nextVal
+                          ? 'Ohio State Curriculum Alignment & Extensions enabled across Grades 4–8.'
+                          : 'Opted out of Ohio-specific curriculum extensions (showing core national standards only).'
+                      )
+                    }}
+                  />
+                  <div>
+                    <strong>Include Ohio State Curriculum Alignment &amp; Extensions</strong>
+                    <p className="muted-sm">
+                      Includes Ohio Learning Standards topics (Ohio history/civics, regional geology/ecosystems, and Ohio math/ELA adjustments). Uncheck to opt out.
+                    </p>
+                  </div>
+                </label>
+
+                {targetStudent && (
+                  <div className="curriculum-source-selector" style={{ marginTop: '1rem' }}>
+                    <strong>
+                      Grades 4–8 ELA Curriculum Source ({targetStudent.name}, Grade {targetStudent.grade})
+                    </strong>
+                    <p className="muted-sm" style={{ margin: '0.25rem 0 0.6rem' }}>
+                      Choose which English Language Arts curriculum track appears on the Dashboard for this student. Progress is saved separately per track.
+                    </p>
+                    <div className="source-options-grid" role="radiogroup" aria-label="Grades 4-8 ELA Curriculum Source">
+                      {(
+                        [
+                          {
+                            value: 'ckla' as ElaSource,
+                            title: 'Core Knowledge Language Arts (CKLA) — Recommended',
+                            desc: 'Full 8-unit literature, novel study, informational reading, grammar, and writing track.',
+                          },
+                          {
+                            value: 'khan' as ElaSource,
+                            title: 'Khan Academy Reading & Vocab',
+                            desc: 'Khan Academy grade-level reading comprehension, grammar, and vocabulary track.',
+                          },
+                        ] as const
+                      ).map((opt) => {
+                        const currentSource: ElaSource = targetStudent.elaSource ?? 'ckla'
+                        const isSelected = currentSource === opt.value
+                        return (
+                          <label
+                            key={opt.value}
+                            className={`source-option-card ${isSelected ? 'source-option-active' : ''}`}
+                          >
+                            <input
+                              type="radio"
+                              name={`ela-source-${targetStudent.id}`}
+                              value={opt.value}
+                              checked={isSelected}
+                              onChange={() => {
+                                void editStudent(targetStudent.id, { elaSource: opt.value })
+                                setSelectedCourseId('')
+                                setStatusMsg(
+                                  opt.value === 'ckla'
+                                    ? `${targetStudent.name}'s Grade ${targetStudent.grade} ELA source switched to Core Knowledge Language Arts (CKLA).`
+                                    : `${targetStudent.name}'s Grade ${targetStudent.grade} ELA source switched to Khan Academy Reading & Vocab.`
+                                )
+                              }}
+                            />
+                            <div>
+                              <strong>{opt.title}</strong>
+                              <p className="muted-sm">{opt.desc}</p>
+                            </div>
+                          </label>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
+              </section>
+            </>
+          ) : (
+            <>
               {/* SECTION: STUDENT PROGRESS RESET & LESSON COMPLETION DELETION */}
               <section className="card">
                 <div className="section-header">
@@ -1240,86 +1387,6 @@ export const SettingsPage: React.FC = () => {
                         </p>
                       </div>
                     </label>
-
-                    <label className="toggle-row" style={{ marginTop: '1rem' }}>
-                      <input
-                        type="checkbox"
-                        checked={settings.includeOhioAdjustments ?? true}
-                        onChange={(e) => {
-                          const nextVal = e.target.checked
-                          void updateAppSettings({
-                            includeOhioAdjustments: nextVal,
-                          })
-                          setStatusMsg(
-                            nextVal
-                              ? 'Ohio State Curriculum Alignment & Extensions enabled across Grades 4–8.'
-                              : 'Opted out of Ohio-specific curriculum extensions (showing core national standards only).'
-                          )
-                        }}
-                      />
-                      <div>
-                        <strong>Include Ohio State Curriculum Alignment &amp; Extensions</strong>
-                        <p className="muted-sm">
-                          Includes Ohio Learning Standards topics (Ohio history/civics, regional geology/ecosystems, and Ohio math/ELA adjustments). Uncheck to opt out.
-                        </p>
-                      </div>
-                    </label>
-
-                    {targetStudent && (targetStudent.grade === 4 || targetStudent.grade === 5) && (
-                      <div className="curriculum-source-selector" style={{ marginTop: '1rem' }}>
-                        <strong>
-                          Grades 4–5 ELA Curriculum Source ({targetStudent.name}, Grade {targetStudent.grade})
-                        </strong>
-                        <p className="muted-sm" style={{ margin: '0.25rem 0 0.6rem' }}>
-                          Choose which English Language Arts curriculum track appears on the Dashboard for this student. Progress is saved separately per track.
-                        </p>
-                        <div className="source-options-grid" role="radiogroup" aria-label="Grades 4-5 ELA Curriculum Source">
-                          {(
-                            [
-                              {
-                                value: 'ckla' as ElaSource,
-                                title: 'Core Knowledge Language Arts (CKLA) — Recommended',
-                                desc: 'Full 8-unit domain curriculum covering literature, informational reading, grammar, morphology, and writing.',
-                              },
-                              {
-                                value: 'khan' as ElaSource,
-                                title: 'Khan Academy Reading & Vocab',
-                                desc: 'Khan Academy 4th/5th grade reading comprehension and vocabulary track.',
-                              },
-                            ] as const
-                          ).map((opt) => {
-                            const currentSource: ElaSource = targetStudent.elaSource ?? 'ckla'
-                            const isSelected = currentSource === opt.value
-                            return (
-                              <label
-                                key={opt.value}
-                                className={`source-option-card ${isSelected ? 'source-option-active' : ''}`}
-                              >
-                                <input
-                                  type="radio"
-                                  name={`ela-source-${targetStudent.id}`}
-                                  value={opt.value}
-                                  checked={isSelected}
-                                  onChange={() => {
-                                    void editStudent(targetStudent.id, { elaSource: opt.value })
-                                    setSelectedCourseId('')
-                                    setStatusMsg(
-                                      opt.value === 'ckla'
-                                        ? `${targetStudent.name}'s Grade ${targetStudent.grade} ELA source switched to Core Knowledge Language Arts (CKLA).`
-                                        : `${targetStudent.name}'s Grade ${targetStudent.grade} ELA source switched to Khan Academy Reading & Vocab.`
-                                    )
-                                  }}
-                                />
-                                <div>
-                                  <strong>{opt.title}</strong>
-                                  <p className="muted-sm">{opt.desc}</p>
-                                </div>
-                              </label>
-                            )
-                          })}
-                        </div>
-                      </div>
-                    )}
                   </div>
 
                   <div className="settings-panel">
@@ -1381,8 +1448,10 @@ export const SettingsPage: React.FC = () => {
               </section>
             </>
           )}
+            </>
+          )}
 
-          {/* SECTION 3: BACKUP EXPORT/IMPORT & MOBILE PWA ISOLATION DIAGNOSTICS */}
+          {settingsCategory === 'sync' && (
           <section className="card">
             <div className="settings-grid-2">
               <div>
@@ -1468,6 +1537,7 @@ export const SettingsPage: React.FC = () => {
               </div>
             </div>
           </section>
+          )}
         </>
       )}
     </div>

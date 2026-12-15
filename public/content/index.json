@@ -101,9 +101,17 @@
       "id": "g6-ela",
       "subject": "ela",
       "grade": 6,
-      "title": "Grade 6 Language Arts",
+      "title": "6th grade reading, grammar, and vocab",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade6/ela.json"
+    },
+    {
+      "id": "g6-ela-ckla",
+      "subject": "ela",
+      "grade": 6,
+      "title": "Grade 6 Core Knowledge ELA (CKLA)",
+      "credits": 1,
+      "path": "/Home-School-Lite/content/grade6/ela-ckla.json"
     },
     {
       "id": "g6-social",
@@ -133,15 +141,23 @@
       "id": "g7-ela",
       "subject": "ela",
       "grade": 7,
-      "title": "Grade 7 English Language Arts",
+      "title": "7th grade reading, grammar, and vocab",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade7/ela.json"
+    },
+    {
+      "id": "g7-ela-ckla",
+      "subject": "ela",
+      "grade": 7,
+      "title": "Grade 7 Core Knowledge ELA (CKLA)",
+      "credits": 1,
+      "path": "/Home-School-Lite/content/grade7/ela-ckla.json"
     },
     {
       "id": "g7-social",
       "subject": "social",
       "grade": 7,
-      "title": "Grade 7 U.S. History Vol. 1 (CKHG)",
+      "title": "Grade 7 Modern History & U.S. Vol. 2 (CKHG)",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade7/social.json"
     },
@@ -165,15 +181,23 @@
       "id": "g8-ela",
       "subject": "ela",
       "grade": 8,
-      "title": "Grade 8 English Language Arts",
+      "title": "8th grade reading, grammar, and vocab",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade8/ela.json"
+    },
+    {
+      "id": "g8-ela-ckla",
+      "subject": "ela",
+      "grade": 8,
+      "title": "Grade 8 Core Knowledge ELA (CKLA)",
+      "credits": 1,
+      "path": "/Home-School-Lite/content/grade8/ela-ckla.json"
     },
     {
       "id": "g8-social",
       "subject": "social",
       "grade": 8,
-      "title": "Grade 8 U.S. & Ohio Studies (1763–1877)",
+      "title": "Grade 8 Modern History & U.S. Civics (CKHG)",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade8/social.json"
     }

@@ -30,7 +30,7 @@ export function getCourseIdsForGrade(
   elaSource: ElaSource = 'ckla'
 ): string[] {
   return ALL_SUBJECTS.map((sub) => {
-    if (sub === 'ela' && (grade === 4 || grade === 5) && elaSource === 'ckla') {
+    if (sub === 'ela' && elaSource === 'ckla') {
       return `g${grade}-ela-ckla`
     }
     return `g${grade}-${sub}`
@@ -243,14 +243,13 @@ export async function createStudent(input: {
   const now = new Date()
   const nowIso = now.toISOString()
   const defaultTarget = new Date(now.getTime() + 180 * 86400000).toISOString().slice(0, 10)
-  const elaSource: ElaSource | undefined =
-    input.grade === 4 || input.grade === 5 ? input.elaSource ?? 'ckla' : input.elaSource
+  const elaSource: ElaSource = input.elaSource ?? 'ckla'
   const student: Student = {
     id: input.id || `stu-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     name: input.name.trim(),
     avatar: input.avatar,
     grade: input.grade,
-    ...(elaSource ? { elaSource } : {}),
+    elaSource,
     studentPin: (input.studentPin || '1111').trim(),
     createdAt: nowIso,
     updatedAt: nowIso,

@@ -512,6 +512,7 @@ export const G8_ELA_COURSE: Course = {
   credits: 1.0,
   color: '#9333ea',
   icon: '📚',
+  curriculumProvider: 'khan',
   externalCourseLinks: [
     {
       label: 'Khan: 8th grade reading, grammar, and vocab',

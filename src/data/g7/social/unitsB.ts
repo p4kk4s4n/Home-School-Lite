@@ -2,278 +2,182 @@ import { Unit } from '../../../types'
 import { G7_SOC_BANKS } from './banks'
 import { CKHG_G7_ATTR } from './unitsA'
 
-const U_US_VOL1_PRODUCT =
-  'https://www.coreknowledge.org/product/a-history-of-the-united-states-volume-1-precolonial-to-the-1800s-ckhg-student-reader/'
-const U_US_VOL1_PDF =
-  'https://www.coreknowledge.org/wp-content/uploads/2021/04/CKHG-G7_The-US-History-Volume-1-SR.pdf'
+const U_US_VOL2 =
+  'https://www.coreknowledge.org/product/a-history-of-the-united-states-volume-2-modern-times-late-1800s-to-the-2000s-ckhg-student-reader/'
+const U_US_GEO = 'https://www.coreknowledge.org/free-resource/ckhg-unit-09-geography-united-states/'
+const U_US_TG = 'https://www.coreknowledge.org/product/a-history-of-the-united-states-ckhg-teacher-guide/'
 
 export const G7_SOCIAL_UNITS_B: Unit[] = [
-  // UNIT 5: THE EARLY REPUBLIC, EXPANSION & WAR OF 1812
   {
     id: 'g7-soc-u5',
-    title: 'Unit 5: Early Republic, Louisiana Purchase & War of 1812 (CKHG)',
-    standards: ['C3.D2.His.1.6-8', 'C3.D2.Geo.7.6-8'],
+    title: 'Unit 5: World War II: Origins & European Theater (CKHG)',
+    standards: ['C3.D2.His.14.6-8'],
     lessons: [
       {
         id: 'g7-soc-u5-l1',
         unitId: 'g7-soc-u5',
-        title: 'Lesson 1: Louisiana Purchase, Lewis & Clark & War of 1812',
+        title: 'Lesson 1: Dictatorships, Blitzkrieg & D-Day Liberation',
         kind: 'lesson',
-        partOf: 'CKHG US History Vol. 1, Chapter 7',
+        partOf: 'CKHG US History Vol. 2, Chapter 6',
         estimatedMinutes: 15,
-        readerRef: 'Read Early Republic & Exploration Chapters, US History Vol. 1 Reader',
-        videoUrl: U_US_VOL1_PRODUCT,
-        videoTitle: 'CKHG Grade 7: Early Republic, Sacagawea & 1812',
+        readerRef: 'Read WWII Origins & Europe Chapters, U.S. History Vol. 2',
+        videoUrl: U_US_VOL2,
+        videoTitle: 'CKHG Grade 7: Origins of WWII & European Theater',
         attribution: CKHG_G7_ATTR,
         keyVocabulary: [
-          { term: 'Louisiana Purchase', definition: '1803 treaty buying vast territory from France, doubling United States size.' },
-          { term: 'Impressment', definition: 'British naval practice of seizing sailors from American ships onto warships.' },
-          { term: 'Monroe Doctrine', definition: '1823 foreign policy warning European empires against new colonies in the Americas.' },
+          { term: 'Appeasement', definition: 'Conceding territory to aggressors in hopes of avoiding wider war.' },
+          { term: 'D-Day', definition: 'June 6, 1944 Allied amphibious assault on Normandy beaches.' },
+          { term: 'Holocaust', definition: 'Systematic Nazi genocide murdering six million Jews and millions of others.' },
         ],
-        reading: `As the young republic tested constitutional leadership under George Washington, John Adams, and Thomas Jefferson, size and diplomacy transformed rapidly. In 1803, Jefferson seized a historic opportunity, purchasing the sprawling Louisiana Territory from France—doubling national land overnight—before dispatching Meriwether Lewis, William Clark, and invaluable Shoshone interpreter Sacagawea to chart rivers to the Pacific.
-
-Meanwhile, British impressment of American sailors sparked the War of 1812, remembered for the Battle of New Orleans and defense of Fort McHenry before President James Monroe issued the Monroe Doctrine asserting hemispheric independence.`,
+        reading: `As authoritarian regimes expanded unchecked in the 1930s, Hitler’s September 1939 invasion of Poland plunged Europe into World War II. Britain endured the Blitz alone until Soviet armies and the United States forged the Grand Alliance. On June 6, 1944 (D-Day), Allied forces stormed Normandy, liberating Paris and exposing the unspeakable horrors of the Holocaust.`,
         principles: [
           {
-            id: 'p-g7-soc-rep-1',
-            title: 'Louisiana Purchase, 1812 & Monroe Doctrine',
-            standard: 'C3.D2.His.1.6-8',
-            summary: 'Analyze western territorial growth, Sacagawea’s leadership, War of 1812 causes, and early diplomacy.',
-            bank: G7_SOC_BANKS.earlyRepublic,
-          },
-        ],
-      },
-      {
-        id: 'g7-soc-u5-test',
-        unitId: 'g7-soc-u5',
-        title: 'Unit 5 Checkpoint: Early Republic',
-        kind: 'unit_test',
-        estimatedMinutes: 15,
-        readerRef: 'Review Early Republic Chapters',
-        videoUrl: U_US_VOL1_PDF,
-        videoTitle: 'CKHG Grade 7 Assessment: Early Republic',
-        attribution: CKHG_G7_ATTR,
-        reading: 'Unit 5 checkpoint covering Louisiana Purchase, Sacagawea, War of 1812, and Monroe Doctrine.',
-        principles: [
-          {
-            id: 'p-g7-soc-u5-t',
-            title: 'Early Republic Mastery',
-            standard: 'C3.D2.Geo.7.6-8',
-            summary: 'Synthesize early US expansion, conflict, and foreign policy foundations.',
-            bank: G7_SOC_BANKS.earlyRepublic,
+            id: 'p-g7-soc-ww2-eu',
+            title: 'WWII Europe & Liberation',
+            standard: 'C3.D2.His.14.6-8',
+            summary: 'Examine aggression in Europe, Allied coordination, and the decisive 1944 Normandy campaign.',
+            bank: G7_SOC_BANKS.wwii,
           },
         ],
       },
     ],
   },
-
-  // UNIT 6: WESTWARD EXPANSION, INDUSTRIAL GROWTH & REFORM MOVEMENTS
   {
     id: 'g7-soc-u6',
-    title: 'Unit 6: Westward Expansion, Industry & Reform Movements (CKHG)',
-    standards: ['C3.D2.His.3.6-8', 'C3.D2.Civ.14.6-8'],
+    title: 'Unit 6: World War II: Pacific Theater & Aftermath (CKHG)',
+    standards: ['C3.D2.His.1.6-8', 'C3.D2.Civ.14.6-8'],
     lessons: [
       {
         id: 'g7-soc-u6-l1',
         unitId: 'g7-soc-u6',
-        title: 'Lesson 1: Erie Canal, Western Trails & Trail of Tears',
+        title: 'Lesson 1: Pearl Harbor, Home Front & Pacific Victory',
         kind: 'lesson',
-        partOf: 'CKHG US History Vol. 1, Chapter 8',
+        partOf: 'CKHG US History Vol. 2, Chapter 7',
         estimatedMinutes: 15,
-        readerRef: 'Read Westward Expansion Chapters, US History Vol. 1 Reader',
-        videoUrl: U_US_VOL1_PRODUCT,
-        videoTitle: 'CKHG Grade 7: Transportation, Migration & Displacement',
+        readerRef: 'Read Pacific Theater & Home Front Chapters, U.S. History Vol. 2',
+        videoUrl: U_US_VOL2,
+        videoTitle: 'CKHG Grade 7: Pacific War, Home Front & Aftermath',
         attribution: CKHG_G7_ATTR,
-        keyVocabulary: [
-          { term: 'Erie Canal', definition: '1825 artificial waterway linking the Great Lakes with New York Harbor trade.' },
-          { term: 'Trail of Tears', definition: 'Tragic forced winter march displacing Cherokee and Southeastern nations westward.' },
-          { term: 'Seneca Falls', definition: '1848 New York convention launching the organized US women’s rights movement.' },
-        ],
-        reading: `Steamboats, railroads, and the 1825 Erie Canal knitted eastern ports tightly to Midwestern farms, launching booming frontier towns and overland Oregon Trail caravans. Yet national expansion brought devastating injustice: following the 1830 Indian Removal Act, federal soldiers forced thousands of Cherokee and neighboring Southeastern citizens along the brutal Trail of Tears.
-
-At the same time, courageous reformers demanded America live up to its founding promise. Abolitionists like Frederick Douglass and Harriet Tubman battled slavery relentlessly, while Elizabeth Cady Stanton and Lucretia Mott convened the 1848 Seneca Falls Convention for women’s equal citizenship and suffrage.`,
+        reading: `Following Japan’s December 7, 1941 strike on Pearl Harbor, Americans mobilized across coastlines and prairies—women welded Liberty ships as Rosie the Riveter while Navajo Code Talkers transmitted unbreakable messages across Pacific islands at Midway, Iwo Jima, and Okinawa before Japan’s 1945 surrender launched the nuclear age and the United Nations.`,
         principles: [
           {
-            id: 'p-g7-soc-exp-1',
-            title: 'Expansion, Displacement & Civic Reform',
-            standard: 'C3.D2.Civ.14.6-8',
-            summary: 'Connect canal/rail growth, Native American displacement, abolitionism, and women’s rights organizing.',
-            bank: G7_SOC_BANKS.expansionReform,
+            id: 'p-g7-soc-ww2-pac',
+            title: 'Pearl Harbor, Home Front & Pacific',
+            standard: 'C3.D2.His.1.6-8',
+            summary: 'Connect Pearl Harbor, Home Front industrial effort, and Pacific turning points.',
+            bank: G7_SOC_BANKS.wwii,
           },
         ],
       },
       {
         id: 'g7-soc-u6-test',
         unitId: 'g7-soc-u6',
-        title: 'Unit 6 Checkpoint: Expansion & Reform',
+        title: 'Unit 5–6 Checkpoint: World War II',
         kind: 'unit_test',
         estimatedMinutes: 15,
-        readerRef: 'Review Westward Expansion & Reform Chapters',
-        videoUrl: U_US_VOL1_PDF,
-        videoTitle: 'CKHG Grade 7 Assessment: Expansion & Reform',
+        readerRef: 'Review WWII Chapters, U.S. History Vol. 2',
+        videoUrl: U_US_TG,
+        videoTitle: 'CKHG Assessment: World War II',
         attribution: CKHG_G7_ATTR,
-        reading: 'Unit 6 checkpoint checking the Erie Canal, Trail of Tears, Frederick Douglass, and Seneca Falls.',
+        reading: 'Checkpoint checking 1939 outbreak, Pearl Harbor, D-Day Normandy invasion, and Home Front mobilization.',
         principles: [
           {
             id: 'p-g7-soc-u6-t',
-            title: 'Expansion & Reform Mastery',
-            standard: 'C3.D2.His.3.6-8',
-            summary: 'Evaluate paired growth, tragedy, and reform movements in 1800s America.',
-            bank: G7_SOC_BANKS.expansionReform,
+            title: 'World War II Mastery',
+            standard: 'C3.D2.His.14.6-8',
+            summary: 'Synthesize European and Pacific campaigns and wartime Home Front contributions.',
+            bank: G7_SOC_BANKS.wwii,
           },
         ],
       },
     ],
   },
-
-  // UNIT 7: SECTIONALISM, CIVIL WAR & RECONSTRUCTION
   {
     id: 'g7-soc-u7',
-    title: 'Unit 7: Sectionalism, Civil War & Reconstruction (CKHG)',
-    standards: ['C3.D2.His.14.6-8', 'C3.D2.Civ.10.6-8'],
+    title: 'Unit 7: Geography of the United States & Primary Source Capstone (CKHG)',
+    standards: ['C3.D2.Geo.2.6-8', 'C3.D2.His.11.6-8'],
     lessons: [
       {
         id: 'g7-soc-u7-l1',
         unitId: 'g7-soc-u7',
-        title: 'Lesson 1: Crisis of Slavery, Gettysburg & Emancipation',
+        title: 'Lesson 1: U.S. Physical Regions, Waterways & Primary Source Evaluation',
         kind: 'lesson',
-        partOf: 'CKHG US History Vol. 1, Chapters 9–10',
+        partOf: 'CKHG Geography & Capstone',
         estimatedMinutes: 15,
-        readerRef: 'Read Civil War Chapters, US History Vol. 1 Reader',
-        videoUrl: U_US_VOL1_PRODUCT,
-        videoTitle: 'CKHG Grade 7: Sectionalism, Lincoln & Civil War Turning Points',
+        readerRef: 'Read Geography of the United States Reader & Source Guide',
+        videoUrl: U_US_GEO,
+        videoTitle: 'CKHG: U.S. Geographic Regions & Historical Sources',
         attribution: CKHG_G7_ATTR,
-        keyVocabulary: [
-          { term: 'Emancipation Proclamation', definition: '1863 executive order declaring enslaved people in Confederate states forever free.' },
-          { term: 'Gettysburg', definition: 'Three-day 1863 Pennsylvania battle halting Lee’s northern army advance.' },
-          { term: 'Reconstruction', definition: 'Post-1865 effort to rebuild the South and secure equal civil rights.' },
-        ],
-        reading: `As disputes over slavery’s spread shattered fragile compromises, eleven Southern states seceded following Abraham Lincoln’s 1860 election. Across four devastating years of Civil War, citizens fought bravely from Antietam to Gettysburg and Vicksburg, where July 1863 twin Union triumphs reversed Confederate momentum.
-
-With the 1863 Emancipation Proclamation and Gettysburg Address, Lincoln redefined the struggle toward a "new birth of freedom," culminating in Appomattox (1865) and the Thirteenth, Fourteenth, and Fifteenth Reconstruction Amendments abolishing slavery, establishing birthright citizenship, and outlawing race-based voting restrictions.`,
+        reading: `From Appalachian ridges across the Mississippi-Missouri agricultural heartland to arid Rockies and Pacific ports, U.S. geography directly shaped wartime logistics, industrial cities, and regional identity. Historians pair physical maps cleanly with firsthand primary letters and photographs to reconstruct modern memory accurately.`,
         principles: [
           {
-            id: 'p-g7-soc-cw-1',
-            title: 'Civil War Turning Points & Reconstruction Amendments',
-            standard: 'C3.D2.His.14.6-8',
-            summary: 'Trace secession causes, Emancipation Proclamation, Gettysburg/Vicksburg, and Reconstruction amendments.',
-            bank: G7_SOC_BANKS.civilWarReconstruction,
-          },
-        ],
-      },
-      {
-        id: 'g7-soc-u7-test',
-        unitId: 'g7-soc-u7',
-        title: 'Unit 7 Checkpoint: Civil War & Reconstruction',
-        kind: 'unit_test',
-        estimatedMinutes: 15,
-        readerRef: 'Review Civil War & Reconstruction Chapters',
-        videoUrl: U_US_VOL1_PDF,
-        videoTitle: 'CKHG Grade 7 Assessment: Civil War & Reconstruction',
-        attribution: CKHG_G7_ATTR,
-        reading: 'Unit 7 checkpoint testing Civil War causes, Emancipation Proclamation, Gettysburg, Vicksburg, and Amendments 13–15.',
-        principles: [
-          {
-            id: 'p-g7-soc-u7-t',
-            title: 'Civil War & Reconstruction Mastery',
-            standard: 'C3.D2.Civ.10.6-8',
-            summary: 'Synthesize Civil War turning points and Reconstruction constitutional legacy.',
-            bank: G7_SOC_BANKS.civilWarReconstruction,
+            id: 'p-g7-soc-gc',
+            title: 'U.S. Geography & Primary Source Inquiry',
+            standard: 'C3.D2.Geo.2.6-8',
+            summary: 'Map major US watersheds and evaluate historical primary sources rigorously.',
+            bank: G7_SOC_BANKS.geographyCapstone,
           },
         ],
       },
     ],
   },
-
-  // UNIT 8: EXPLORE U.S. HISTORY & PRIMARY SOURCES
   {
     id: 'g7-soc-u8',
-    title: 'Unit 8: Explore — U.S. History Primary Sources & Battlefields',
+    title: 'Unit 8: Explore — 20th-Century Archives & Battlefields',
     kind: 'explore',
-    standards: ['OH.7.SS.Explore'],
+    standards: ['C3.D2.Explore'],
     lessons: [],
     exploreItems: [
       {
         id: 'g7-soc-exp-1',
-        title: 'National Archives: Charters of Freedom',
+        title: 'National Archives: WWII Posters & Founding Charters',
         type: 'reading',
-        description:
-          'Examine high-resolution scans and transcripts of the Declaration of Independence, U.S. Constitution, and Bill of Rights.',
+        description: 'Inspect wartime mobilization posters, Executive proclamations, and historic documents.',
         url: 'https://museum.archives.gov/',
         estimatedMinutes: 20,
         requiresParentPin: false,
-        reflectionPrompt: 'Which specific right in the Bill of Rights feels most vital to your daily life today, and why?',
       },
       {
         id: 'g7-soc-exp-2',
-        title: 'American Battlefield Trust: Revolutionary & Civil War Maps',
-        type: 'simulation',
-        description:
-          'Explore animated battle maps and historic preservation stories from Saratoga, Yorktown, Gettysburg, and Vicksburg.',
-        url: 'https://www.battlefields.org',
-        estimatedMinutes: 20,
-        requiresParentPin: false,
-        reflectionPrompt: 'How did high ground or river control influence the outcome at Gettysburg or Vicksburg?',
-      },
-      {
-        id: 'g7-soc-exp-3',
-        title: 'Library of Congress: Digital Historical Collections',
+        title: 'Library of Congress: 1920s–1940s Photo & Newspaper Collections',
         type: 'reading',
-        description:
-          'Inspect authentic letters, abolitionist broadsides, maps, and 1800s photographs preserved by the Library of Congress.',
+        description: 'Browse Great Depression Dust Bowl photographs and New Deal oral histories.',
         url: 'https://www.loc.gov',
         estimatedMinutes: 20,
         requiresParentPin: false,
       },
       {
-        id: 'g7-soc-exp-4',
-        title: 'PBS LearningMedia: The Columbian Exchange Mapping Tool',
-        type: 'project',
-        description:
-          'Trace how crops, livestock, technology, and microbes reshaped diets and societies across hemispheres after 1492.',
-        url: 'https://www.pbslearningmedia.org/resource/midlit11.soc.splcolumb/the-columbian-exchange/',
+        id: 'g7-soc-exp-3',
+        title: 'American Battlefield Trust: Modern Conflict Interactive Maps',
+        type: 'simulation',
+        description: 'Trace terrain and strategic turning points on interactive historical campaign maps.',
+        url: 'https://www.battlefields.org',
         estimatedMinutes: 20,
         requiresParentPin: false,
       },
     ],
   },
-
-  // UNIT 9: TEACHER RESOURCES
   {
     id: 'g7-soc-u9',
-    title: 'Unit 9: Teacher Resources & Standards Alignment (CKHG Grade 7)',
+    title: 'Unit 9: Teacher Resources (CKHG Grade 7)',
     kind: 'teacher_resources',
     standards: ['C3.D2.Teacher'],
     lessons: [],
     resources: [
       {
         id: 'g7-soc-res-pacing',
-        title: 'CKHG Grade 7 U.S. History Vol. 1 36-Week Pacing Guide',
+        title: 'Grade 7 Modern World & U.S. History 36-Week Pacing Guide',
         kind: 'pacing_guide',
-        description:
-          'Full-year sequence covering Core Knowledge Grade 7 A History of the United States, Vol. 1 (Precolonial to 1800s).',
+        description: 'Mirrors the Grade 7 Hybrid Schedule Pacing Windows from 1898 through WWII and U.S. Geography.',
         body: `## CKHG Grade 7 Pacing Guide (36 Weeks)
 
-- **Weeks 1–5**: Unit 1 — Indigenous Peoples of North America & European Exploration
-- **Weeks 6–10**: Unit 2 — The Thirteen Colonies & Colonial Life
-- **Weeks 11–16**: Unit 3 — Road to Independence & the American Revolution
-- **Weeks 17–21**: Unit 4 — U.S. Constitution, Compromises & Bill of Rights
-- **Weeks 22–26**: Unit 5 — Early Republic, Louisiana Purchase & War of 1812
-- **Weeks 27–31**: Unit 6 — Westward Expansion, Erie Canal, Trail of Tears & Reform Movements
-- **Weeks 32–36**: Unit 7 — Sectionalism, Civil War & Reconstruction (Amendments 13–15)`,
-      },
-      {
-        id: 'g7-soc-res-dbq',
-        title: 'Document-Based Question (DBQ) Primary Source Rubric',
-        kind: 'assessment_rubric',
-        description:
-          'Scoring rubric evaluating student close reading of founding charters, speeches, and 1800s primary sources.',
-        body: `## Middle School Primary Source Rubric
-
-1. **Historical Context (25%)**: Identifies time period, author role, and historical debate around the source.
-2. **Textual Evidence (25%)**: Quotes directly from primary charters, letters, or speeches to support claims.
-3. **Perspective Analysis (25%)**: Weighs author perspective, audience, and regional or civic bias.
-4. **Historical Synthesis (25%)**: Connects evidence cleanly to broader constitutional and national turning points.`,
+- **Weeks 1–5**: Unit 1 — America Becomes a World Power
+- **Weeks 6–9**: Unit 2 — World War I (Q1 Review)
+- **Weeks 10–14**: Unit 3 — The Russian Revolution
+- **Weeks 15–18**: Unit 4 — America from the Twenties to the New Deal (Midterm Check)
+- **Weeks 19–23**: Unit 5 — World War II: Origins & European Theater
+- **Weeks 24–27**: Unit 6 — World War II: Pacific Theater & Aftermath (Q3 Review)
+- **Weeks 28–36**: Unit 7 — Geography of the United States & Primary Source Capstone`,
       },
     ],
   },
