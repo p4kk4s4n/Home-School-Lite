@@ -1417,7 +1417,9 @@ describe('Quiz Review Snapshot, Lesson Scope Checklist & Multi-Device Family Syn
     expect(g8Sci.title).toBe('Middle school physics')
     expect(g8Sci.externalCourseLinks).toHaveLength(2)
     expect(g8Sci.externalCourseLinks?.[0].url).toBe('https://www.khanacademy.org/science/ms-physics')
-    expect(g8Sci.externalCourseLinks?.[1].url).toBe('https://www.khanacademy.org/science/physics')
+    expect(g8Sci.externalCourseLinks?.[1].url).toBe(
+      'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0/'
+    )
 
     // 1. Grade 7 Science has Earth & Space Science (Units 1-5) followed by Chemistry (Units 6-9)
     expect(g7Sci.units[0].title).toContain('Earth in space')
@@ -1638,17 +1640,44 @@ describe('Quiz Review Snapshot, Lesson Scope Checklist & Multi-Device Family Syn
     const g5SocCkhg = getCourseById('g5-social')!
     const g4Ckla = getCourseById('g4-ela-ckla')!
     const g5Ckla = getCourseById('g5-ela-ckla')!
+    const g6SocCkhg = getCourseById('g6-social')!
+    const g7SocCkhg = getCourseById('g7-social')!
+    const g8SciPhase2 = getCourseById('g8-science')!
 
     expect(g4SciCk12.curriculumProvider).toBe('ck12')
     expect(g5SciCk12.curriculumProvider).toBe('ck12')
     expect(g4SocCkhg.curriculumProvider).toBe('ckhg')
     expect(g5SocCkhg.curriculumProvider).toBe('ckhg')
+    expect(g6SocCkhg.curriculumProvider).toBe('ckhg')
+    expect(g7SocCkhg.curriculumProvider).toBe('ckhg')
     expect(g4Ckla.curriculumProvider).toBe('ckla')
     expect(g5Ckla.curriculumProvider).toBe('ckla')
 
     expect(getCanonicalUnitUrl(g4SciCk12.units[0], g4SciCk12)?.label).toBe('↗ CK-12 FlexBook')
     expect(getCanonicalUnitUrl(g4SocCkhg.units[0], g4SocCkhg)?.label).toBe('↗ CKHG Reader')
+    expect(getCanonicalUnitUrl(g6SocCkhg.units[0], g6SocCkhg)?.label).toBe('↗ CKHG Reader')
+    expect(getCanonicalUnitUrl(g7SocCkhg.units[0], g7SocCkhg)?.label).toBe('↗ CKHG Reader')
     expect(getCanonicalUnitUrl(g4Ckla.units[0], g4Ckla)?.label).toBe('↗ CKLA Reader')
+
+    // Phase 2: 0 khanacademy.org/search fallback URLs across g6-social, g7-social, and g8-science
+    for (const c of [g6SocCkhg, g7SocCkhg, g8SciPhase2]) {
+      for (const u of c.units) {
+        for (const l of u.lessons) {
+          expect(l.videoUrl ?? '').not.toContain('khanacademy.org/search')
+        }
+      }
+    }
+
+    // Grade 8 Science keeps Core Units 1-5 on ms-physics and upgrades Supplemental Units 6-7 & Punnett Squares to CK-12
+    expect(g8SciPhase2.units[0].lessons[0].videoUrl).toContain('khanacademy.org/science/ms-physics')
+    const g8SuppU6 = g8SciPhase2.units.find((u) => u.id === 'g8-sci-u6')!
+    const g8SuppU7 = g8SciPhase2.units.find((u) => u.id === 'g8-sci-u7')!
+    const g8SuppPunnett = g8SciPhase2.units.find((u) => u.id === 'g8-sci-u8')!.lessons.find((l) => l.id === 'g8-sci-u8-l4')!
+    expect(getCanonicalUnitUrl(g8SuppU6, g8SciPhase2)?.label).toBe('↗ CK-12 FlexBook')
+    expect(getCanonicalUnitUrl(g8SuppU7, g8SciPhase2)?.label).toBe('↗ CK-12 FlexBook')
+    expect(g8SuppU6.lessons[0].videoUrl).toContain('flexbooks.ck12.org')
+    expect(g8SuppU7.lessons[0].videoUrl).toContain('flexbooks.ck12.org')
+    expect(g8SuppPunnett.videoUrl).toContain('flexbooks.ck12.org/cbook/ck-12-middle-school-life-science-2.0')
 
     const fallbackSearch = buildKhanSearchUrl(
       'Lesson 2: Basic Ratios',

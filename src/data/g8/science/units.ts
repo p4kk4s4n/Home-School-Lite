@@ -622,11 +622,11 @@ export const G8_SCIENCE_UNITS: Unit[] = [
   // SUPPLEMENTAL SEQUENCE: PHYSICS ARCHIVE (UNITS 6–7, ALWAYS UNLOCKED)
   // =========================================================================
 
-  // UNIT 6: Supplemental Physics Archive — Kinematics & Quantitative Dynamics (isSupplemental: true)
+  // UNIT 6: Supplemental CK-12 Physical Science — Kinematics & Quantitative Dynamics (isSupplemental: true)
   {
     id: 'g8-sci-u6',
-    title: 'Unit 6: Supplemental: Physics Archive — Kinematics & Quantitative Dynamics',
-    standards: ['Physics Library Archive', 'Quantitative Dynamics'],
+    title: 'Unit 6: Supplemental: CK-12 Kinematics & Quantitative Dynamics',
+    standards: ['CK-12 Physical Science FlexBook', 'Quantitative Dynamics'],
     kind: 'core',
     isSupplemental: true,
     lessons: [
@@ -635,12 +635,21 @@ export const G8_SCIENCE_UNITS: Unit[] = [
         unitId: 'g8-sci-u6',
         title: 'Kinematic Equations & Free-Fall Acceleration (g = 9.8 m/s²)',
         kind: 'lesson',
-        partOf: 'Supplemental: Physics Archive',
+        partOf: 'Supplemental: CK-12 Physical Science MS',
         isSupplemental: true,
         estimatedMinutes: 20,
-        videoUrl: 'https://www.khanacademy.org/search?page_search_query=One-Dimensional%20Kinematics%20%26%20Free%20Fall%208th%20grade%20science',
-        videoTitle: 'One-Dimensional Kinematics & Free Fall',
-        reading: 'Quantitative kinematics connects displacement, initial velocity, final velocity, constant acceleration, and time ($v = v_0 + at$, $d = v_0t + \\frac{1}{2}at^2$).',
+        readerRef: 'Read Section 9.9, CK-12 Physical Science for Middle School',
+        videoUrl: 'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0/section/9.9/primary/lesson/velocity-time-graphs-ms-ps/',
+        videoTitle: 'CK-12 FlexBook: Velocity, Acceleration & Motion Graphs',
+        attribution: 'Adapted from CK-12 Foundation FlexBook 2.0 (CC BY-NC), ck12.org.',
+        keyVocabulary: [
+          { term: 'Acceleration', definition: 'Rate at which an object changes speed or direction over time ($m/s^2$).' },
+          { term: 'Free Fall', definition: 'Downward motion under gravity alone accelerating near Earth at $9.8\\text{ m/s}^2$.' },
+          { term: 'Velocity-Time Slope', definition: 'Steepness of a velocity-time graph line, showing acceleration directly.' },
+        ],
+        reading: `Quantitative kinematics connects displacement, initial velocity, final velocity, constant acceleration, and elapsed time ($v = v_0 + at$, $d = v_0t + \\frac{1}{2}at^2$). On a velocity-time graph, the slope reveals acceleration: a horizontal flat line means zero acceleration (steady velocity), whereas a steep upward slant shows rapid speedup.
+
+Near Earth’s surface, objects dropped without air drag experience constant gravitational acceleration ($g = 9.8\\text{ m/s}^2$). Each falling second adds nearly $9.8\\text{ m/s}$ to downward velocity, causing falling distance to grow with the square of time.`,
         principles: [
           {
             id: 'g8-sci-p-kin-1',
@@ -656,12 +665,21 @@ export const G8_SCIENCE_UNITS: Unit[] = [
         unitId: 'g8-sci-u6',
         title: 'Momentum, Impulse & Elastic vs. Inelastic Collisions',
         kind: 'lesson',
-        partOf: 'Supplemental: Physics Archive',
+        partOf: 'Supplemental: CK-12 Physical Science MS',
         isSupplemental: true,
         estimatedMinutes: 20,
-        videoUrl: 'https://www.khanacademy.org/search?page_search_query=Linear%20Momentum%20and%20Impulse%208th%20grade%20science',
-        videoTitle: 'Linear Momentum and Impulse',
-        reading: 'Momentum ($p = mv$) measures mass in motion. Impulse ($J = F\\Delta t$) equals change in momentum, explaining why airbags save lives by lengthening impact time.',
+        readerRef: 'Read Section 11.7, CK-12 Physical Science for Middle School',
+        videoUrl: 'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0-2018/section/11.7/',
+        videoTitle: 'CK-12 FlexBook: Linear Momentum & Conservation',
+        attribution: 'Adapted from CK-12 Foundation FlexBook 2.0 (CC BY-NC), ck12.org.',
+        keyVocabulary: [
+          { term: 'Momentum', definition: 'Mass in motion calculated as mass multiplied by velocity ($p = mv$).' },
+          { term: 'Impulse', definition: 'Force multiplied by contact time ($J = F\\Delta t$), producing a momentum change.' },
+          { term: 'Conservation of Momentum', definition: 'Total combined momentum stays constant before and after isolated collisions.' },
+        ],
+        reading: `Momentum ($p = mv$) describes how hard it is to stop a moving mass: both a heavy slow truck and a light fast baseball carry significant momentum! Whenever objects bump in a closed system without outside friction, total momentum before impact equals total momentum afterward.
+
+Impulse ($J = F\\Delta t$) equals the change in momentum. Because force shrinks whenever collision time grows longer, car crumple zones, bicycle helmets, and airbags cushion impacts safely by stretching stopping milliseconds.`,
         principles: [
           {
             id: 'g8-sci-p-kin-2',
@@ -675,11 +693,11 @@ export const G8_SCIENCE_UNITS: Unit[] = [
     ],
   },
 
-  // UNIT 7: Supplemental Physics Archive — Work, Power, Circuits & Optics (isSupplemental: true)
+  // UNIT 7: Supplemental CK-12 Physical Science — Work, Power, Circuits & Optics (isSupplemental: true)
   {
     id: 'g8-sci-u7',
-    title: 'Unit 7: Supplemental: Physics Archive — Work, Power, Circuits & Optics',
-    standards: ['Physics Library Archive', 'Work & Electrical Circuits'],
+    title: 'Unit 7: Supplemental: CK-12 Work, Power & Electrical Circuits',
+    standards: ['CK-12 Physical Science FlexBook', 'Work & Electrical Circuits'],
     kind: 'core',
     isSupplemental: true,
     lessons: [
@@ -688,12 +706,21 @@ export const G8_SCIENCE_UNITS: Unit[] = [
         unitId: 'g8-sci-u7',
         title: 'Work (W = Fd), Mechanical Power & Simple Machines',
         kind: 'lesson',
-        partOf: 'Supplemental: Physics Archive',
+        partOf: 'Supplemental: CK-12 Physical Science MS',
         isSupplemental: true,
         estimatedMinutes: 20,
-        videoUrl: 'https://www.khanacademy.org/search?page_search_query=Work%20and%20Power%20in%20Physics%208th%20grade%20science',
-        videoTitle: 'Work and Power in Physics',
-        reading: 'Work is force applied across a distance ($W = Fd$). Power measures the rate at which work is accomplished in Watts ($P = W/t$). Simple machines multiply force by extending distance.',
+        readerRef: 'Read Section 13.1, CK-12 Physical Science for Middle School',
+        videoUrl: 'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0/r19/section/13.1/primary/lesson/work-ms-ps/',
+        videoTitle: 'CK-12 FlexBook: Work, Mechanical Power & Joules',
+        attribution: 'Adapted from CK-12 Foundation FlexBook 2.0 (CC BY-NC), ck12.org.',
+        keyVocabulary: [
+          { term: 'Mechanical Work', definition: 'Energy transferred when a force moves an object through a parallel distance ($W = Fd$).' },
+          { term: 'Joule (J)', definition: 'Standard unit of work or energy equal to one newton applied over one meter.' },
+          { term: 'Power (Watt)', definition: 'Rate of doing work per second ($P = W/t$), equal to one joule per second.' },
+        ],
+        reading: `In physics, work happens only when an applied force moves an object along the direction of force ($W = Fd$). Pushing hard against a locked concrete wall transfers zero mechanical work because displacement equals zero, even if your arms feel tired!
+
+Mechanical power ($P = W/t$) measures how rapidly work gets done, expressed in Watts ($1\\text{ W} = 1\\text{ J/s}$). Ramps, levers, and pulleys trade longer pushing distance for smaller required force without changing total work needed.`,
         principles: [
           {
             id: 'g8-sci-p-cir-1',
@@ -709,12 +736,21 @@ export const G8_SCIENCE_UNITS: Unit[] = [
         unitId: 'g8-sci-u7',
         title: 'Electric Current, Voltage, Resistance & Ohm’s Law (V = IR)',
         kind: 'lesson',
-        partOf: 'Supplemental: Physics Archive',
+        partOf: 'Supplemental: CK-12 Physical Science MS',
         isSupplemental: true,
         estimatedMinutes: 20,
-        videoUrl: 'https://www.khanacademy.org/search?page_search_query=Circuits%2C%20Resistance%2C%20and%20Ohm%E2%80%99s%20Law%208th%20grade%20science',
-        videoTitle: 'Circuits, Resistance, and Ohm’s Law',
-        reading: 'Ohm’s Law ($V = IR$) relates electrical potential difference (Voltage), charge flow rate (Current), and opposition to current (Resistance). Refraction bends light across media.',
+        readerRef: 'Read Sections 19.6 & 20.11, CK-12 Physical Science for Middle School',
+        videoUrl: 'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0/section/20.11/primary/lesson/electric-circuits-ms-ps/',
+        videoTitle: 'CK-12 FlexBook: Electric Circuits, Resistance & Ohm’s Law',
+        attribution: 'Adapted from CK-12 Foundation FlexBook 2.0 (CC BY-NC), ck12.org.',
+        keyVocabulary: [
+          { term: 'Voltage (V)', definition: 'Electrical potential difference pushing charges around a closed loop.' },
+          { term: 'Current (I)', definition: 'Rate of electric charge flow measured in amperes (amps).' },
+          { term: 'Ohm’s Law', definition: 'Circuit rule showing voltage equals current times resistance ($V = IR$).' },
+        ],
+        reading: `An electric circuit forms a complete closed conductive path linking a voltage source—such as a battery—with loads like lamps or resistors. Voltage acts like water pressure, current (amperes) counts flowing electrons, and resistance (ohms, $\\Omega$) opposes that flow.
+
+Georg Ohm proved that current rises directly with voltage and drops inversely with resistance ($I = V / R$, or $V = IR$). Alongside electrical circuits, geometric optics studies how light rays refract, or bend, whenever crossing optical boundaries like air into glass.`,
         principles: [
           {
             id: 'g8-sci-p-cir-2',
@@ -828,13 +864,22 @@ export const G8_SCIENCE_UNITS: Unit[] = [
         unitId: 'g8-sci-u8',
         title: 'Mendelian Genetics, Punnett Squares & Pedigrees',
         kind: 'lesson',
-        partOf: 'Ohio Earth & Life Science',
+        partOf: 'Ohio Earth & Life Science (CK-12 MS)',
         isSupplemental: true,
         isOhioExtension: true,
         estimatedMinutes: 25,
-        videoUrl: 'https://www.khanacademy.org/search?page_search_query=Mendelian%20Genetics%20and%20Punnett%20Squares%208th%20grade%20science',
-        videoTitle: 'Mendelian Genetics and Punnett Squares',
-        reading: 'Alleles are dominant or recessive variants of a gene. A Punnett square predicts probability ratios for heterozygous ($Bb$) and homozygous ($BB$ or $bb$) offspring.',
+        readerRef: 'Read Section 3.1, CK-12 Life Science for Middle School',
+        videoUrl: 'https://flexbooks.ck12.org/cbook/ck-12-middle-school-life-science-2.0/section/3.1/',
+        videoTitle: 'CK-12 Life Science FlexBook: Gregor Mendel & Punnett Squares',
+        attribution: 'Adapted from CK-12 Foundation FlexBook 2.0 (CC BY-NC), ck12.org.',
+        keyVocabulary: [
+          { term: 'Allele', definition: 'Alternative version of a gene inherited from each parent (dominant or recessive).' },
+          { term: 'Genotype vs. Phenotype', definition: 'Inherited letter combination (e.g., $Bb$) versus observable physical trait.' },
+          { term: 'Punnett Square', definition: 'Grid chart predicting mathematical probabilities of offspring allele combinations.' },
+        ],
+        reading: `Working patiently with thousands of garden pea plants, Gregor Mendel discovered that offspring inherit two alleles for every trait—one from each parent—and that dominant alleles mask recessive ones in heterozygous pairings ($Bb$).
+
+A Punnett square models fertilization probabilities visually by crossing parental gametes along a two-by-two grid. Crossing two heterozygous parents ($Bb \\times Bb$) yields a $1:2:1$ genotype ratio ($BB : Bb : bb$) and a $3:1$ dominant-to-recessive phenotype probability ($75\\%$ dominant, $25\\%$ recessive).`,
         activity: {
           id: 'act-puppy-litter',
           title: 'Why do puppies in the same litter look different?',

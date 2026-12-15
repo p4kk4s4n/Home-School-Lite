@@ -109,7 +109,7 @@
       "id": "g6-social",
       "subject": "social",
       "grade": 6,
-      "title": "Grade 6 Social Studies",
+      "title": "Grade 6 History & Geography (CKHG)",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade6/social.json"
     },
@@ -141,7 +141,7 @@
       "id": "g7-social",
       "subject": "social",
       "grade": 7,
-      "title": "Grade 7 World Studies: 750 B.C. to 1600 A.D.",
+      "title": "Grade 7 U.S. History Vol. 1 (CKHG)",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade7/social.json"
     },
@@ -157,7 +157,7 @@
       "id": "g8-science",
       "subject": "science",
       "grade": 8,
-      "title": "Grade 8 Integrated Science",
+      "title": "Middle school physics • CK-12 Physical Science",
       "credits": 1,
       "path": "/Home-School-Lite/content/grade8/science.json"
     },

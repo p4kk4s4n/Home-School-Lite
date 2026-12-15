@@ -456,6 +456,16 @@ export const VERIFIED_CK12_URLS: ReadonlySet<string> = new Set([
   'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/2.10/primary/lesson/gravity-%3A%3Aof%3A%3A-forces-%3A%3Aof%3A%3A-ck-12-physical-science-for-middle-school-scigr5/',
   'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/2.11/',
   'https://flexbooks.ck12.org/cbook/ck-12-fifth-grade-science/section/3.2/primary/lesson/the-flow-of-energy-in-an-ecosystem-scigr5/',
+  // Grade 8 Science Supplemental (Middle School Physical Science & Life Science FlexBook 2.0)
+  'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0/',
+  'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0/section/9.9/primary/lesson/velocity-time-graphs-ms-ps/',
+  'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0-2018/section/11.7/',
+  'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0/r19/section/13.1/primary/lesson/work-ms-ps/',
+  'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0/section/20.11/primary/lesson/electric-circuits-ms-ps/',
+  'https://flexbooks.ck12.org/cbook/ck-12-middle-school-physical-science-flexbook-2.0-2018/section/19.6/',
+  'https://flexbooks.ck12.org/cbook/ck-12-middle-school-life-science-2.0/',
+  'https://flexbooks.ck12.org/cbook/ck-12-middle-school-life-science-2.0/section/3.1/',
+  'https://flexbooks.ck12.org/cbook/ck-12-middle-school-life-science-2.0/section/3.14/',
 ])
 
 /**
@@ -510,6 +520,22 @@ export const VERIFIED_CORE_KNOWLEDGE_URLS: ReadonlySet<string> = new Set([
   'https://www.coreknowledge.org/free-resource/ckla-unit-7-poetry/',
   'https://www.coreknowledge.org/free-resource/ckla-unit-8-native-americans/',
   'https://www.coreknowledge.org/wp-content/uploads/2020/08/CKLA_G5U8_Native-Americans_AB.pdf',
+  // CKHG Grade 6
+  'https://www.coreknowledge.org/product/ckhg-grade-6-complete-grade-level-set/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-1-world-deserts/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-2-ancient-greece-rome/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-3-enlightenment/',
+  'https://www.coreknowledge.org/wp-content/uploads/2018/04/CKHG_G6_B1_U3U4_EnlightenmentFrench_SR.pdf',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-4-the-french-revolution-and-romanticism/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-5-industrial-revolution/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-6-independence-for-latin-america/',
+  'https://www.coreknowledge.org/product/the-making-of-america-immigration-industrialization-and-reform-ckhg-student-reader/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-7-immigration/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-8-industrialization-and-urbanization-in-america/',
+  'https://www.coreknowledge.org/free-resource/ckhg-unit-9-reform-in-industrial-america/',
+  // CKHG Grade 7
+  'https://www.coreknowledge.org/product/a-history-of-the-united-states-volume-1-precolonial-to-the-1800s-ckhg-student-reader/',
+  'https://www.coreknowledge.org/wp-content/uploads/2021/04/CKHG-G7_The-US-History-Volume-1-SR.pdf',
 ])
 
 export const ALLOWED_EXTERNAL_HOSTS: ReadonlySet<string> = new Set([
@@ -607,7 +633,10 @@ export function getCanonicalUnitUrl(
     .map((l) => l.videoUrl)
     .filter((u): u is string => Boolean(u))
 
-  if (provider === 'ck12' || lessonUrls.some((u) => u.includes('ck12.org'))) {
+  const ck12Count = lessonUrls.filter((u) => u.includes('ck12.org')).length
+  const khanUrlCount = lessonUrls.filter((u) => u.includes('khanacademy.org')).length
+
+  if (provider === 'ck12' || (ck12Count > 0 && ck12Count >= khanUrlCount)) {
     const firstCk12 = lessonUrls.find((u) => VERIFIED_CK12_URLS.has(u))
     const courseCk12 = course?.externalCourseLinks?.find((l) => VERIFIED_CK12_URLS.has(l.url))?.url
     const target = courseCk12 ?? firstCk12 ?? null
