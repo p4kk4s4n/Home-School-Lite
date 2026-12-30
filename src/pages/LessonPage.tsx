@@ -10,8 +10,9 @@ import {
 } from '../lib/curriculum'
 import { computeCourseProgress } from '../lib/progress'
 import { buildKhanSearchUrl } from '../lib/khanUrlValidator'
+import { MATH_GENERATORS } from '../lib/mathGenerators'
 import { buildQuizAttempt } from '../lib/quizBuilder'
-import { hashString } from '../lib/random'
+import { createRng, hashString } from '../lib/random'
 import { getLessonRemediation, getRemediationTier } from '../lib/remediation'
 import {
   getLessonChecklistProgress,
@@ -60,8 +61,14 @@ export const LessonPage: React.FC = () => {
     priorAttempts.length > 0 ? priorAttempts[priorAttempts.length - 1] : null
 
   const assignment = useMemo(
-    () => (found ? getLessonAssignment(found.lesson) : null),
-    [found]
+    () =>
+      found
+        ? getLessonAssignment(
+            found.lesson,
+            settings.masteryQuestionCount ?? found.lesson.questionCount ?? 10
+          )
+        : null,
+    [found, settings.masteryQuestionCount]
   )
 
   const remediation = useMemo(
@@ -764,6 +771,27 @@ export const LessonPage: React.FC = () => {
             <div className="principles-grid">
               {lesson.principles.map((p) => {
                 const needsFocus = focusPrincipleIds.includes(p.id)
+                let example: { prompt: string; answer: string; explanation?: string } | null = null
+                if (p.generatorId && MATH_GENERATORS[p.generatorId]) {
+                  try {
+                    const rng = createRng(hashString(p.id) ^ 0x5f3759df)
+                    const g = MATH_GENERATORS[p.generatorId](rng, p.id, p.title)
+                    example = {
+                      prompt: g.prompt,
+                      answer: g.answer,
+                      explanation: g.explanation,
+                    }
+                  } catch {
+                    example = null
+                  }
+                } else if (p.bank && p.bank.length > 0) {
+                  const first = p.bank[0]
+                  example = {
+                    prompt: first.prompt,
+                    answer: first.answer,
+                    explanation: first.explanation,
+                  }
+                }
                 return (
                   <div
                     key={p.id}
@@ -781,6 +809,33 @@ export const LessonPage: React.FC = () => {
                     </div>
                     <h4>{p.title}</h4>
                     <p>{p.summary}</p>
+                    {example && (
+                      <details className="principle-example">
+                        <summary>Show Worked Example</summary>
+                        <div className="principle-example-body">
+                          <p>
+                            <strong>Example:</strong> {example.prompt}
+                          </p>
+                          <p>
+                            <strong>Answer:</strong> {example.answer}
+                          </p>
+                          {example.explanation && (
+                            <p className="muted-sm">
+                              <strong>Why:</strong> {example.explanation}
+                            </p>
+                          )}
+                        </div>
+                      </details>
+                    )}
+                    <div className="principle-card-actions">
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => setIsTextbookOpen(true)}
+                      >
+                        📖 Open in Textbook
+                      </button>
+                    </div>
                   </div>
                 )
               })}

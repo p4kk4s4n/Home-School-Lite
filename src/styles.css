@@ -1270,6 +1270,41 @@ input[type="range"] {
   margin-bottom: 0.4rem;
 }
 
+.principle-example {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+}
+
+.principle-example summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--primary);
+}
+
+.principle-example-body {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.principle-example-body p {
+  margin: 0;
+}
+
+.principle-card-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .study-footer,
 .quiz-submit-bar,
 .quiz-banner {

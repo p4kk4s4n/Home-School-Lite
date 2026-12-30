@@ -6,8 +6,11 @@ import { GRADE_8_COURSES } from '../data/grade8Content'
 import { Course, ElaSource, GradeLevel, Lesson, LessonAssignment, Unit } from '../types'
 import { getLessonRemediation } from './remediation'
 
-export function getLessonAssignment(lesson: Lesson): LessonAssignment {
-  if (lesson.assignment) {
+export function getLessonAssignment(
+  lesson: Lesson,
+  targetQuestionCount?: number
+): LessonAssignment {
+  if (lesson.assignment && targetQuestionCount == null) {
     return lesson.assignment
   }
 
@@ -73,7 +76,7 @@ export function getLessonAssignment(lesson: Lesson): LessonAssignment {
         id: `${lesson.id}-step-3-principles`,
         type: 'practice',
         title: `Step 3: Review Principle Cards (${standardsList})`,
-        description: `Check each Principle Card below before unlocking the ${lesson.questionCount ?? 5}-question randomized Mastery Check.`,
+        description: `Check each Principle Card below (and open its Worked Example if helpful) before unlocking the ${targetQuestionCount ?? lesson.questionCount ?? 5}-question randomized Mastery Check.`,
         estimatedMinutes: Math.max(3, Math.round(lesson.estimatedMinutes * 0.3)),
       },
     ],
